@@ -1,0 +1,327 @@
+/* Meridian · dialogs and Steam's Settings window
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 6. Dialogs ==========
+   Settings, Properties and other pop-up dialogs (ModalDialogPopup / FullModalOverlay
+   windows) load this file. Dialog* are Steam's readable dialog names; confirm in dev tools. */
+
+/* Scrim: dimmed and softly blurred, so the dialog is clearly the thing in front */
+.ModalOverlayBackground {
+    background: var(--mr-scrim) !important;
+    backdrop-filter: blur(4px);
+}
+
+.DialogContent {
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-2xl) !important;
+}
+
+.DialogHeader {
+    color: var(--mr-text) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: -0.015em !important;
+}
+
+.DialogBody {
+    color: var(--mr-text) !important;
+}
+
+.DialogLabel,
+.DialogBodyText {
+    color: var(--mr-muted) !important;
+}
+
+.DialogFooter {
+    border-top: 1px solid var(--mr-line) !important;
+}
+
+/* Pop-up windows (Settings, Properties and other dialogs) have no edge of their own, so on
+   a light desktop they run into whatever is behind them. A one-pixel frame on top. */
+body.ModalDialogBody::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    border: 1px solid var(--mr-edge);
+    pointer-events: none;
+}
+
+/* Dialog windows draw Steam's blue-to-teal focus gradient along their top edge */
+.ModalPosition_TopBar {
+    display: none !important;
+}
+
+/* ---- Steam Settings window (PagedSettingsDialog) ----
+   Page list on the chrome color like the main window's sidebar, the page on the panel
+   color, settings rows as cards. Steam's own slate and blue otherwise stay in both modes. */
+.PagedSettingsDialog .PageListColumn {
+    border-right: 1px solid var(--mr-edge);
+    background: var(--mr-rail) !important;
+    color: var(--mr-muted) !important;
+}
+
+.PagedSettingsDialog_Title {
+    color: var(--mr-text) !important;
+    font-family: var(--mr-font) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+}
+
+.PagedSettingsDialog_PageListItem {
+    border-radius: var(--mr-radius-lg) !important;
+    color: var(--mr-muted) !important;
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.PagedSettingsDialog_PageListItem:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+.PagedSettingsDialog_PageListItem.Active {
+    background: var(--mr-active) !important;
+    color: var(--mr-text) !important;
+}
+
+.PagedSettingsDialog_PageListItem .PageListItem_Title {
+    color: inherit !important;
+}
+
+.PagedSettingsDialog_PageListItem svg,
+.PagedSettingsDialog_PageListItem svg path {
+    fill: currentColor;
+}
+
+.PagedSettingsDialog_PageListItem.Active svg {
+    color: var(--mr-a);
+}
+
+/* The page: flat panel color, not a floating card and not Steam's slate glow */
+.PagedSettingDialog_ContentColumn {
+    background: var(--mr-bg) !important;
+}
+
+.DialogContent.PagedSettingsDialog_PageContent {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--mr-bg) !important;
+    box-shadow: none !important;
+}
+
+/* Settings rows Steam fills with slate ("Friend Code", "Email Address") */
+.PagedSettingsDialog .Field.Background {
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-lg);
+    background: var(--mr-surface) !important;
+}
+
+.PagedSettingsDialog .FieldLabel {
+    color: var(--mr-text) !important;
+}
+
+.PagedSettingsDialog .FieldDescription,
+.PagedSettingsDialog .FieldLabelValue {
+    color: var(--mr-muted) !important;
+}
+
+.PageListSeparator {
+    background: var(--mr-line) !important;
+}
+
+/* Toggles: Steam's blue fill becomes the accent, and the off track a visible grey
+   instead of white at 15% (which disappears on a light page) */
+.ToggleRail {
+    background: var(--mr-raised-hover) !important;
+}
+
+.ToggleRail::before {
+    background: var(--mr-a) !important;
+}
+
+.ToggleSwitch {
+    background: oklch(1 0 0) !important;
+    box-shadow: var(--mr-shadow-xs), 0 0 0 1px oklch(0 0 0 / 0.06) !important;
+}
+
+.SettingsDialogSubHeader {
+    color: var(--mr-text) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.SettingsLink {
+    color: var(--mr-a) !important;
+}
+
+.DialogDropDown .DialogDropDown_Arrow,
+.DialogDropDown .DialogDropDown_Arrow svg {
+    color: var(--mr-muted) !important;
+    fill: currentColor;
+}
+
+/* The chosen value inside a dropdown button: Steam writes a near-white */
+.DialogDropDown .DialogDropDown_CurrentDisplay,
+.DialogDropDown .DialogDropDown_CurrentDisplay * {
+    color: var(--mr-text) !important;
+}
+
+.SettingsDialogFatButton svg,
+.SettingsDialogFatButton svg path {
+    color: var(--mr-muted) !important;
+    fill: currentColor;
+}
+
+/* Settings > Account: "Add Funds", "Manage Steam Guard" and other big buttons.
+   Steam writes white and pale grey into them. */
+.SettingsDialogFatButton .Label,
+.SettingsDialogFatButton .Highlight {
+    color: var(--mr-text) !important;
+}
+
+.SettingsDialogFatButton .Details {
+    color: var(--mr-muted) !important;
+}
+
+/* Your name in Settings and other account rows: Steam's pale online blue */
+.LabelHolder.online .playerName {
+    color: var(--mr-a) !important;
+}
+
+/* The page box and the scroller inside it (both overflow: auto) clip at the content's
+   left edge, which cut off rings and focus outlines on the left of cards and fields
+   while the right ones showed. 4px of room on the left of each, pulled back with a
+   negative margin so the content doesn't move. */
+.PagedSettingsDialog .DialogContent_InnerWidth,
+.PagedSettingsDialog .DialogBody {
+    margin-left: -4px !important;
+    padding-left: 4px !important;
+}
+
+/* Settings pages write their intro lines ("Select your recording mode:") in near-white */
+.PagedSettingsDialog .SettingsDialogBodyText {
+    color: var(--mr-muted) !important;
+}
+
+/* ---- Settings > Storage: drive bar, its legend, the game list ----
+   Steam writes these in white and slate, for its dark page. */
+
+/* Free space on the drive bar: Steam's dark slate stripes, here two theme greys */
+.DriveUsageIndicator {
+    background: repeating-linear-gradient(315deg, var(--mr-raised), var(--mr-raised) 10px, var(--mr-raised-hover) 10px, var(--mr-raised-hover) 20px) !important;
+    border-radius: var(--mr-radius-full);
+}
+
+.DriveUsageFreeSpace {
+    background: var(--mr-raised-hover) !important;
+}
+
+.DriveUsageText {
+    color: var(--mr-text) !important;
+}
+
+.DriveUsageNumber {
+    color: var(--mr-muted) !important;
+}
+
+/* The gear beside the drive picker */
+.DriveSettingsButton {
+    border: 1px solid var(--mr-line-strong);
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-raised) !important;
+    color: var(--mr-muted) !important;
+}
+
+.DriveSettingsButton:hover {
+    background: var(--mr-raised-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+/* Drive picker rows: the chosen drive and the others */
+.InstallDropdownOption .DriveName {
+    color: var(--mr-text) !important;
+}
+
+.InstallDropdownOption .DriveSize {
+    color: var(--mr-muted) !important;
+}
+
+/* The drive icon (the default drive's star sits in its own tooltip box and keeps its yellow) */
+.InstallDropdownOption > svg {
+    color: var(--mr-muted) !important;
+}
+
+.InstallDropdownOption.IsSelectedDropdownOption > svg {
+    color: var(--mr-text) !important;
+}
+
+/* The list's header ("Items 2", "Size on Disk"), its rule and sort button */
+.AppHeaderContainer .AppHeader {
+    color: var(--mr-muted) !important;
+}
+
+.AppHeaderContainer .Rule {
+    background: var(--mr-line) !important;
+}
+
+.AppHeaderContainer .SortingDropDownControlButton {
+    color: var(--mr-text) !important;
+}
+
+/* Each game: name, size, last played */
+.LibraryInventory .AppName {
+    color: var(--mr-text) !important;
+}
+
+.LibraryInventory .AppSize,
+.LibraryInventory .AppPlayed {
+    color: var(--mr-muted) !important;
+}
+
+/* ---- Settings > Game Recording: the three mode cards ----
+   Steam draws them as slate panels, the chosen one a lighter grey with pale text.
+   Here they are cards like the settings rows, the chosen one tinted with the accent
+   and ringed. The chosen card's own class is not in Millennium's map, so it is
+   picked as the card holding the active dot (.ActivePip). */
+.RecordingModeOption {
+    border: 1px solid var(--mr-line) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    color: var(--mr-muted) !important;
+    transition: background-color var(--mr-ease), border-color var(--mr-ease);
+}
+
+.RecordingModeOption:hover {
+    border-color: var(--mr-line-strong) !important;
+    background: color-mix(in oklab, var(--mr-surface) 70%, var(--mr-raised)) !important;
+}
+
+.RecordingModeOption:has(.ActivePip) {
+    border-color: var(--mr-a) !important;
+    background: var(--mr-a-soft) !important;
+    box-shadow: 0 0 0 3px var(--mr-a-ring);
+}
+
+.RecordingModeOption .Header,
+.RecordingModeOption b,
+.RecordingModeOption strong {
+    color: var(--mr-text) !important;
+}
+
+/* The radio dot: an empty ring, filled with the accent when chosen */
+.RecordingModeOption .Pip {
+    box-sizing: border-box;
+    border: 2px solid var(--mr-line-hover) !important;
+    background: var(--mr-input) !important;
+}
+
+.RecordingModeOption .Pip.ActivePip {
+    border-color: var(--mr-a) !important;
+    background: var(--mr-a) !important;
+    box-shadow: inset 0 0 0 3px var(--mr-surface);
+}

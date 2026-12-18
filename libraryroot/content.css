@@ -1,0 +1,71 @@
+/* Meridian · content: scroll-to-top pill, the Store and Community page frame and address bar
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 3. Content ========== */
+
+.ContentFrame,
+.LocalContentContainer {
+    background: var(--mr-bg) !important;
+}
+
+/* Steam keeps an empty 12px strip where the address bar would be on Library pages.
+   It only adds a gap between the title bar and the page, so drop it. */
+.URLBarReplacement {
+    display: none !important;
+}
+
+/* "Scroll To Top" pill at the bottom of long pages (Steam: blue gradient) */
+.ScrollToTopButton > div {
+    border: 1px solid var(--mr-line-strong);
+    border-radius: var(--mr-radius-full);
+    background: var(--mr-raised) !important;
+    color: var(--mr-text) !important;
+    box-shadow: var(--mr-shadow-lg);
+}
+
+/* Store and Community pages are a web view that draws its own edge and rounded corner
+   (webkit.css). The frame around it stays on the navigation's ground, so the edge is
+   not drawn twice and, with the address bar on, the bar sits on that ground above the
+   page instead of the page's corner cutting a notch under it. The border stays as a
+   transparent gap so the web view keeps its place. Steam hides the web view on Library
+   pages with an inline display: none.
+   The page's scrollbar is its right gutter (webkit.css), so the frame also takes the
+   gutter on the right: the column in the left rail, the margin in top tabs. */
+.OuterFrame > .ContentFrame:has(> .BrowserWrapper:not([style*="none"])) {
+    grid-column: 2 / -1;
+    margin-right: 0 !important;
+    border-color: transparent !important;
+    border-right-width: 0 !important;
+    border-radius: 0 !important;
+    background: var(--mr-rail) !important;
+}
+
+/* Address bar on Store and Community pages: a toolbar on the navigation's ground,
+   URL in monospace */
+.URLBar {
+    background: transparent !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important; /* Steam's inset bevel */
+}
+
+.URLBarText {
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-input) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line);
+}
+
+.URLBarText .URL {
+    color: var(--mr-muted) !important;
+    font-family: var(--mr-mono) !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+}
+
+.URLBar .ReloadButton {
+    border-radius: var(--mr-radius-md);
+}
+
+.URLBar .ReloadButton:hover {
+    background: var(--mr-hover) !important;
+}

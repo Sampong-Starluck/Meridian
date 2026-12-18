@@ -3,7 +3,7 @@
    navigation row share one dark ground across the top, and the page sits under
    them as the lighter panel. In the Library the game list joins that dark ground
    as a sidebar, and the page beside it gets the rounded corner.
-   How a nav item looks is in libraryroot.custom.css, shared with the left rail;
+   How a nav item looks is in libraryroot/chrome.css, shared with the left rail;
    this file only places the items. Their menus open on right-click (libraryroot.custom.js). */
 
 @import url("../tokens.css");

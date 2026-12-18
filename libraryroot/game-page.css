@@ -1,0 +1,434 @@
+/* Meridian · game page, as cards
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 9. Game page, as cards (mockup: "Game page") ========== */
+
+/* Flat page ground instead of Steam's grey glass and blurred game art. The page's
+   scroller no longer carries Steam's Body class since the class renames, so it is
+   picked as the scroller that holds the page's panel. */
+.AppDetailsTransitionGroup,
+.AppDetailsMain .Body.ScrollContainer,
+.AppDetailsMain .ScrollContainer:has(.AppDetailsOverviewPanel) {
+    background: var(--mr-bg) !important;
+}
+
+.AppDetailsOverviewPanel .Backdrop,
+.AppDetailsMain .StickyHeaderShadow {
+    display: none !important;
+}
+
+/* Hero: the whole artwork in an inset rounded card.
+   Steam caps the hero at 320px and zooms the art 120% for parallax, which crops it;
+   --header-height (set by Steam from the panel width) already fits the art, so drop the cap.
+   The art layer is drawn in 3D (translateZ + scale(2)); a clip on .TopCapsule would flatten
+   that and show the art at 2x, so the clip goes on the art layer itself. */
+.TopCapsule,
+.TopCapsule .HeaderBackgroundImage {
+    max-height: none !important;
+}
+
+.TopCapsule .HeaderBackgroundImage {
+    clip-path: inset(16px 16px 8px 16px round 12px);
+}
+
+.TopCapsule .HeaderBackgroundImage .ImgContainer {
+    box-sizing: border-box;
+    height: 100% !important;
+    padding: 16px 16px 8px;
+}
+
+/* contain, not cover: nothing is cut off; Steam's blurred copy fills any sliver left over */
+.TopCapsule .HeaderBackgroundImage .ImgContainer img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Play bar under the hero: a bordered card */
+.AppDetailsOverviewPanel .PlayBar.Glassy {
+    width: auto !important;
+    margin: 0 16px;
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+}
+
+/* The same bar once it sticks to the top while scrolling: frosted, like a sticky web header */
+.AppDetailsMain > .PlayBar.Container .PlayBar.Glassy {
+    border-bottom: 1px solid var(--mr-line);
+    background: color-mix(in oklab, var(--mr-bg) 80%, transparent) !important;
+    backdrop-filter: blur(12px);
+}
+
+.PlayBar .PlayBarLabel {
+    color: var(--mr-muted) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.PlayBar .PlayBarDetailLabel {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+}
+
+/* "Game" / "Soundtrack" label on the hero: a frosted badge */
+.TopCapsule .HeaderFeatures .InCollection {
+    padding: 2px 8px !important;
+    border: 1px solid oklch(1 0 0 / 0.14);
+    border-radius: var(--mr-radius-md) !important;
+    background: rgb(9 9 11 / 0.6) !important;
+    backdrop-filter: blur(8px);
+    /* Over the artwork, so light text in both modes */
+    color: var(--mr-zinc-50) !important;
+    font-size: 11px !important;
+    font-weight: 500;
+}
+
+/* Gear, ..., favorite: outlined square buttons */
+.PlayBar .AppButtonsContainer .MenuButton {
+    box-sizing: border-box;
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: transparent !important;
+    color: var(--mr-muted) !important;
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.PlayBar .AppButtonsContainer .MenuButton:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+.PlayBar .GameStatIcon {
+    color: var(--mr-muted);
+}
+
+/* Text that inherits Steam's grey (#acb2b8) or white: the theme's colors instead,
+   so it reads in light mode too. Anything with its own color rule keeps it. */
+.AppDetailsMain {
+    color: var(--mr-muted);
+}
+
+.AppDetailsOverviewPanel .AppDetailsSection {
+    color: var(--mr-text);
+}
+
+/* Game name in the play bar once it sticks to the top */
+.PlayBar .PlayBarGameName {
+    color: var(--mr-text) !important;
+}
+
+/* Gear, ..., favorite: Steam fills their icons with white at 50% */
+.PlayBar .AppButtonsContainer .MenuButton svg,
+.PlayBar .AppButtonsContainer .MenuButton svg path {
+    fill: currentColor !important;
+    color: inherit !important;
+}
+
+/* The "..." button turns into a chevron in the sticky bar; it is drawn with a white stroke */
+.PlayBar .AppButtonsContainer .DotDotDot {
+    color: inherit !important;
+}
+
+.PlayBar .AppButtonsContainer .MenuButton svg :is(polyline, line) {
+    stroke: currentColor !important;
+}
+
+/* "Would you recommend this game?": a card with accent buttons, not a slate band */
+.ReviewContainer .RatingContainer {
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+    color: var(--mr-text) !important;
+}
+
+.ReviewContainer .RatingContainer .LeftContainer > :not(.Playtime) {
+    color: var(--mr-text) !important;
+}
+
+.ReviewContainer .RatingContainer .Playtime {
+    color: var(--mr-muted) !important;
+}
+
+.ReviewContainer .ReviewThumbButton {
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-a-soft) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-a-ring);
+    color: var(--mr-a) !important;
+    transition: background-color var(--mr-ease);
+}
+
+.ReviewContainer .ReviewThumbButton:hover {
+    background: color-mix(in oklab, var(--mr-a) 22%, transparent) !important;
+}
+
+.ReviewContainer .ReviewThumbButton svg,
+.ReviewContainer .ReviewThumbButton svg path {
+    fill: currentColor !important;
+}
+
+/* Store page / Community hub / Discussions / Guides / Support: an underlined tab strip */
+.AppDetailsOverviewPanel .LinksSection {
+    padding: 0 16px;
+    background: transparent !important;
+}
+
+.AppDetailsOverviewPanel .LinksSection .AppDetailsSectionContainer {
+    margin: 0 !important;
+    border: 0;
+    border-bottom: 1px solid var(--mr-line);
+    border-radius: 0;
+    background: transparent !important;
+}
+
+.LinksSection .LinksSectionBody {
+    background: transparent !important;
+}
+
+.LinksSection .Link {
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--mr-muted) !important;
+    font-weight: 500;
+    transition: color var(--mr-ease), box-shadow var(--mr-ease);
+}
+
+.LinksSection .Link .Text {
+    /* Steam dims the label with white at 32%, which disappears on a light ground */
+    color: inherit !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.LinksSection .Link:hover {
+    color: var(--mr-text) !important;
+    box-shadow: inset 0 -2px 0 var(--mr-a);
+}
+
+/* "i" game info panel (description, developer, features) as a card */
+.AppGameInfoContainer {
+    background: transparent !important;
+}
+
+.AppGameInfoContainer > .Container {
+    box-sizing: border-box;
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+}
+
+.AppGameInfoContainer .SectionContainer {
+    border-radius: var(--mr-radius-md);
+    background: var(--mr-raised) !important;
+}
+
+.AppGameInfoContainer .GameInfoShadow {
+    display: none !important;
+}
+
+.AppGameInfoContainer .Label {
+    color: var(--mr-muted) !important;
+}
+
+.AppGameInfoContainer .Association .Name {
+    color: var(--mr-a) !important;
+}
+
+.AppGameInfoContainer .BoxArt {
+    border-radius: var(--mr-radius-md);
+    overflow: hidden;
+}
+
+/* Feature icons (Single-Player, Family Sharing...): Steam draws them white, which
+   vanished on the light card. The svg ones take the muted text color; the image ones
+   are white artwork, so light mode darkens them to the same grey. */
+.AppGameInfoContainer .FeaturesList svg.Icon {
+    color: var(--mr-muted) !important;
+}
+
+.AppGameInfoContainer .FeaturesList svg.Icon :is(path, rect, circle, polygon, polyline, line)[fill="#ffffff"],
+.AppGameInfoContainer .FeaturesList svg.Icon :is(path, rect, circle, polygon, polyline, line)[fill="white"] {
+    fill: currentColor !important;
+}
+
+.AppGameInfoContainer .FeaturesList svg.Icon :is(path, rect, circle, polygon, polyline, line)[stroke="#ffffff"],
+.AppGameInfoContainer .FeaturesList svg.Icon :is(path, rect, circle, polygon, polyline, line)[stroke="white"] {
+    stroke: currentColor !important;
+}
+
+@container style(--mr-scheme: light) {
+    .AppGameInfoContainer .FeaturesList img.Icon {
+        filter: brightness(0) opacity(0.55);
+    }
+}
+
+/* Activity feed leftovers in Steam's slate and white: the comment box's buttons, the
+   big news card's title, the rule at the end of the feed and the small info dot */
+.AppDetailsOverviewPanel .EmoticonButton,
+.AppDetailsOverviewPanel .PostButton {
+    border: 1px solid var(--mr-line-strong) !important;
+    background: var(--mr-raised) !important;
+    color: var(--mr-text) !important;
+}
+
+.AppDetailsOverviewPanel .PartnerEventLargeImage_Title {
+    color: var(--mr-text) !important;
+}
+
+.AppDetailsOverviewPanel .EndofFeed .EndRule {
+    background: var(--mr-line) !important;
+}
+
+.AppDetailsOverviewPanel .MoreInfoIcon {
+    background: var(--mr-raised) !important;
+    color: var(--mr-muted) !important;
+}
+
+/* Sections (Activity, Friends who play, Achievements...) as cards */
+.AppDetailsOverviewPanel .ColumnContainer .AppDetailsSection,
+.AppDetailsOverviewPanel .ReviewContainer {
+    box-sizing: border-box;
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+}
+
+.AppDetailsOverviewPanel .ColumnContainer .AppDetailsSection {
+    padding: 12px 0;
+}
+
+.AppDetailsOverviewPanel .AppDetailsSectionContainer {
+    background: transparent !important;
+}
+
+.AppDetailsOverviewPanel .AppDetailsSection .SectionHeader {
+    color: var(--mr-text) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* "New Note", "View all my reviews"...: small outlined buttons */
+.AppDetailsOverviewPanel .AppDetailsButton.DialogButton {
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 5px 10px !important;
+    border: 1px solid var(--mr-line-strong) !important;
+    line-height: 16px !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-input) !important;
+    box-shadow: var(--mr-shadow-xs) !important;
+    font-size: 12px !important;
+    font-weight: 500;
+}
+
+.AppDetailsOverviewPanel .AppDetailsButton.DialogButton:hover {
+    background: var(--mr-active) !important;
+}
+
+/* Activity feed */
+.AppDetailsOverviewPanel .ViewLastNews {
+    border-radius: var(--mr-radius-full);
+    background: var(--mr-raised) !important;
+    color: var(--mr-text) !important;
+}
+
+.AppDetailsOverviewPanel .AppActivityDay {
+    border-top: 1px solid var(--mr-line);
+}
+
+/* "NOVEMBER 5" date labels */
+.AppDetailsOverviewPanel .AppActivityDate {
+    color: var(--mr-muted) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* News posts in the feed: a raised card instead of Steam's grey radial glow */
+.AppDetailsOverviewPanel .PartnerEventMediumImage,
+.AppDetailsOverviewPanel .PartnerEventMediumImage_Container {
+    background: var(--mr-raised) !important;
+    border-radius: var(--mr-radius-xl);
+}
+
+.AppDetailsOverviewPanel .PartnerEventMediumImage {
+    border: 1px solid var(--mr-line);
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.AppDetailsOverviewPanel .PartnerEventMediumImage_Contents,
+.AppDetailsOverviewPanel .PartnerEventMediumImage_Contents :where(div) {
+    color: var(--mr-muted) !important;
+}
+
+.AppDetailsOverviewPanel .PartnerEventMediumImage_Title {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+}
+
+.AppDetailsOverviewPanel .PartnerEventType,
+.AppDetailsOverviewPanel .PartnerEventType .DayPosted {
+    color: var(--mr-subtle) !important;
+}
+
+/* "Featured" band: Steam's blue gradient becomes a tinted accent strip */
+.AppDetailsOverviewPanel .PartnerEventFeaturedHeader {
+    background: var(--mr-a-soft) !important;
+    border-bottom: 1px solid var(--mr-a-ring);
+    color: var(--mr-a) !important;
+    font-weight: 600;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* Activity feed: friend names in Steam's pale online blue, game names in light grey */
+.AppDetailsOverviewPanel .SpanEvent .playerName {
+    color: var(--mr-a) !important;
+}
+
+.AppDetailsOverviewPanel .SpanEvent .HeadlineGameName {
+    color: var(--mr-text) !important;
+}
+
+/* Release date and other stats beside the feed */
+.AppDetailsOverviewPanel .Stats .Date {
+    color: var(--mr-text) !important;
+}
+
+/* A news post opened over the game page */
+.AppPartnerEventsPage .PartnerEvent.InLibraryView {
+    border: 1px solid var(--mr-line-strong);
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-2xl) !important;
+}
+
+.AppPartnerEventsPage .EventDetailTitleContainer {
+    background: transparent !important;
+    border-bottom: 1px solid var(--mr-line);
+}
+
+.AppPartnerEventsPage .CloseButton {
+    border: 1px solid var(--mr-line-strong);
+    background: var(--mr-raised) !important;
+}
+
+.AppPartnerEventsPage .CloseButton:hover {
+    background: var(--mr-raised-hover) !important;
+}
+
+/* Community content tiles */
+.AppDetailsOverviewPanel .CommunityItem {
+    border-radius: var(--mr-radius-md);
+    overflow: hidden;
+}
+
+.AppDetailsOverviewPanel .CommunityItem.Blank {
+    background: var(--mr-raised) !important;
+}

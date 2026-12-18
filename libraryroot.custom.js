@@ -80,8 +80,10 @@
  *
  * - Library home and Downloads get a page heading with summary badges.
  * - The navigation's profile item shows your avatar (CSS reads --mr-avatar).
- * - The navigation gets a Downloads item with a queue badge, in both layouts. It is the
- *   highlighted item on the Downloads page (Steam itself keeps "Library" selected there).
+ * - The navigation gets a Downloads item with a queue badge and, under it, a Millennium
+ *   item that opens Millennium's settings, in both layouts. Each is the highlighted item
+ *   on its page (Steam itself keeps "Library" selected there).
+ * - "Library sidebar: Folder" makes Library and Millennium folders in the rail.
  * - Ctrl+K focuses library search; the box shows a search icon and the shortcut.
  *
  * Steam re-renders often, so everything is re-applied on DOM changes, at most once a frame.
@@ -204,28 +206,39 @@
         }
     }
 
-    function ensureDownloadsItem() {
+    // A navigation row of our own (Downloads, Millennium), styled like Steam's items.
+    // Appended after Steam's own items; the layout's CSS `order` places it after Community.
+    function ensureNavItem(nav, kind, label, go) {
+        let item = nav.querySelector(`:scope > .mr-${kind}`);
+        if (item) return item;
+        item = document.createElement("div");
+        item.className = `mr-rail-item mr-${kind}`;
+        item.setAttribute("role", "link");
+        item.tabIndex = 0;
+        item.innerHTML = '<span class="mr-rail-label"></span><span class="mr-rail-badge"></span>';
+        item.querySelector(".mr-rail-label").textContent = label;
+        item.addEventListener("click", go);
+        item.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                go();
+            }
+        });
+        nav.appendChild(item);
+        return item;
+    }
+
+    function ensureNavItems() {
         const nav = document.querySelector(".SuperNavBar .SuperNav");
         if (!nav) return;
-        let item = nav.querySelector(":scope > .mr-rail-item");
-        if (!item) {
-            item = document.createElement("div");
-            item.className = "mr-rail-item";
-            item.setAttribute("role", "link");
-            item.tabIndex = 0;
-            item.innerHTML = '<span class="mr-rail-label">Downloads</span><span class="mr-rail-badge"></span>';
-            const go = () => openSteamURL("steam://open/downloads");
-            item.addEventListener("click", go);
-            item.addEventListener("keydown", (event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    go();
-                }
-            });
-            // Appended after Steam's own items; the layout's CSS `order` places it after Community.
-            nav.appendChild(item);
-        }
+        const downloads = ensureNavItem(nav, "downloads", "Downloads", () => openSteamURL("steam://open/downloads"));
+        const millennium = ensureNavItem(nav, "millennium", "Millennium", onMillenniumItem);
+        // Millennium goes right under Downloads, whichever was added first
+        if (downloads.nextElementSibling !== millennium) downloads.after(millennium);
+        syncDownloadsItem(downloads);
+    }
 
+    function syncDownloadsItem(item) {
         const { count, active } = downloadSummary();
         const badge = item.querySelector(".mr-rail-badge");
         const text = count ? String(count) : "";
@@ -235,17 +248,145 @@
         if (item.getAttribute("aria-label") !== label) item.setAttribute("aria-label", label);
     }
 
-    // Lets CSS move the navigation highlight off "Library" while Downloads is open.
-    function syncRoute() {
+    function currentPath() {
         const history = mainHistory();
-        const path = history && history.location ? history.location.pathname : "";
-        const route = path.startsWith("/library/downloads") ? "downloads" : "";
+        return history && history.location ? history.location.pathname : "";
+    }
+
+    const MILLENNIUM_ROUTE = "/millennium/settings";
+    const onDownloadsRoute = () => currentPath().startsWith("/library/downloads");
+    const onMillenniumRoute = () => currentPath().startsWith(MILLENNIUM_ROUTE);
+    const onLibraryRoute = () => currentPath().startsWith("/library") && !onDownloadsRoute();
+    const onLibraryHome = () => /^\/library(\/home)?\/?$/.test(currentPath());
+
+    // Millennium's settings are a page of the main window (Millennium's own route).
+    function openMillennium() {
+        const history = mainHistory();
+        if (history && !onMillenniumRoute()) history.push(MILLENNIUM_ROUTE);
+    }
+
+    function onMillenniumItem() {
+        if (folderMode()) {
+            // On the page: fold or unfold its pages. Elsewhere: open it unfolded.
+            if (onMillenniumRoute()) {
+                setFold("millennium", !foldOpen("millennium"));
+                return;
+            }
+            setFold("millennium", true);
+        }
+        openMillennium();
+    }
+
+    // Lets CSS move the navigation highlight off "Library" while Downloads or
+    // Millennium is open (Steam keeps Library selected on both).
+    function syncRoute() {
+        const route = onDownloadsRoute() ? "downloads" : onMillenniumRoute() ? "millennium" : "";
         const root = document.documentElement;
         if ((root.dataset.mrRoute || "") === route) return;
         if (route) root.dataset.mrRoute = route;
         else delete root.dataset.mrRoute;
-        const item = document.querySelector(".SuperNav > .mr-rail-item");
-        if (item) item.toggleAttribute("aria-current", !!route);
+        for (const kind of ["downloads", "millennium"]) {
+            const item = document.querySelector(`.SuperNav > .mr-${kind}`);
+            if (item) item.toggleAttribute("aria-current", route === kind);
+        }
+    }
+
+    /* ---- Folder sidebar ("Library sidebar: Folder", Left rail only) ----
+     * Library and Millennium are folders in the rail: the game list and Millennium's
+     * pages unfold under their item (sidebar/folder.css draws it). Pressing the item
+     * opens its page unfolded; pressing it again on that page (Library: on Library
+     * home) folds it. The chevron folds and unfolds. The choice is remembered. */
+
+    const FOLD_KEYS = { library: "meridian.fold.library", millennium: "meridian.fold.millennium" };
+    const LIBRARY_ITEM = ".SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu)";
+
+    function folderMode() {
+        const style = getComputedStyle(document.documentElement);
+        return style.getPropertyValue("--mr-sidebar").trim() === "folder"
+            && style.getPropertyValue("--mr-layout").trim() === "rail";
+    }
+
+    function foldOpen(kind) {
+        try {
+            return localStorage.getItem(FOLD_KEYS[kind]) !== "closed";
+        } catch (e) {
+            return true;
+        }
+    }
+
+    function setFold(kind, open) {
+        try {
+            localStorage.setItem(FOLD_KEYS[kind], open ? "open" : "closed");
+        } catch (e) {
+            /* storage unavailable: the state lasts until Steam restarts */
+        }
+        syncFolders();
+    }
+
+    function setRootData(name, value) {
+        const root = document.documentElement;
+        if (value === null) {
+            if (name in root.dataset) delete root.dataset[name];
+        } else if (root.dataset[name] !== value) {
+            root.dataset[name] = value;
+        }
+    }
+
+    function ensureFoldToggle(parent, kind) {
+        if (!parent || parent.querySelector(":scope > .mr-fold")) return;
+        const toggle = document.createElement("span");
+        toggle.className = "mr-fold";
+        toggle.dataset.fold = kind;
+        toggle.setAttribute("aria-hidden", "true");
+        parent.appendChild(toggle);
+    }
+
+    function syncFolders() {
+        const on = folderMode();
+        setRootData("mrFolder", on ? "" : null);
+        setRootData("mrFoldLibrary", on ? (foldOpen("library") ? "open" : "closed") : null);
+        setRootData("mrFoldMillennium", on ? (foldOpen("millennium") ? "open" : "closed") : null);
+        if (!on) {
+            document.querySelectorAll(".mr-fold").forEach((toggle) => toggle.remove());
+            return;
+        }
+        ensureFoldToggle(document.querySelector(LIBRARY_ITEM), "library");
+        ensureFoldToggle(document.querySelector(".SuperNav > .mr-millennium"), "millennium");
+        // The rail keeps a gap under Millennium as tall as its page list. Measured from
+        // the first item to the last: the list element itself stretches to its column.
+        const list = document.querySelector(".MillenniumSettings .PagedSettingsDialog_PageList");
+        const items = list ? [...list.children].filter((child) => child.getClientRects().length) : [];
+        if (items.length) {
+            const top = items[0].getBoundingClientRect().top;
+            const bottom = items[items.length - 1].getBoundingClientRect().bottom;
+            const height = `${Math.ceil(bottom - top) + 4}px`;
+            const root = document.documentElement;
+            if (root.style.getPropertyValue("--mr-ms-list-h") !== height) root.style.setProperty("--mr-ms-list-h", height);
+        }
+    }
+
+    // Capture phase on the document: runs before Steam's (React's) own click handling.
+    function onFolderClick(event) {
+        if (!folderMode() || !(event.target instanceof Element)) return;
+        const toggle = event.target.closest(".mr-fold");
+        if (toggle) {
+            event.preventDefault();
+            event.stopPropagation();
+            const kind = toggle.dataset.fold;
+            const onPage = kind === "library" ? onLibraryRoute() : onMillenniumRoute();
+            if (onPage) {
+                setFold(kind, !foldOpen(kind));
+            } else {
+                setFold(kind, true);
+                if (kind === "library") openSteamURL("steam://open/library");
+                else openMillennium();
+            }
+            return;
+        }
+        // Library itself: Steam still opens the page; this only decides the fold
+        if (event.target.closest(LIBRARY_ITEM)) {
+            setFold("library", onLibraryHome() ? !foldOpen("library") : true);
+        }
     }
 
     /* ---- Library search: Ctrl+K and its hint ---- */
@@ -303,8 +444,9 @@
         ensureLibraryHead();
         ensureDownloadsHead();
         syncAvatar();
-        ensureDownloadsItem();
+        ensureNavItems();
         syncRoute();
+        syncFolders();
         ensureSearchHint();
     }
 
@@ -330,6 +472,7 @@
             schedule();
         }).observe(document.body, { childList: true, subtree: true });
         document.addEventListener("keydown", onKeyDown, true);
+        document.addEventListener("click", onFolderClick, true);
         // Download progress can change without this window re-rendering.
         setInterval(() => {
             if (document.visibilityState === "visible") schedule();

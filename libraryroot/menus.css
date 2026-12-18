@@ -1,0 +1,147 @@
+/* Meridian · menus: context menus and dropdown lists
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 5. Menus ==========
+   Right-click menus, root menus (Steam/View/...), Account, Notifications
+   and Supernav windows all load this file. */
+
+/* Menu windows are transparent; keep them that way so rounded corners stay clean */
+.ContextMenuPopupBody {
+    background: transparent !important;
+}
+
+/* border-box: Steam sizes the menu window, then pins min-width to that width.
+   With content-box the padding and border would push the right edge out of the window. */
+.contextMenu {
+    box-sizing: border-box;
+    padding: 4px !important;
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-shadow-lg) !important;
+    animation: mr-pop 120ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Steam focuses the menu panel (or, for dropdown lists, the box that places it) when it
+   opens. The global focus ring would sit
+   2px outside the panel, where the window clips it down to four accent-colored corners. */
+.contextMenu:focus,
+.contextMenu:focus-visible,
+.DialogMenuPosition:focus,
+.DialogMenuPosition:focus-visible,
+.DialogDropDownMenu:focus,
+.DialogDropDownMenu:focus-visible {
+    outline: none !important;
+}
+
+/* Menus ease in instead of snapping open */
+@keyframes mr-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-3px) scale(0.98);
+    }
+}
+
+/* Steam paints its own grey panel (plus a gradient and border on the bell menu)
+   on the inner layer, covering the frame above. Clear it so the frame shows. */
+.contextMenu .contextMenuContents {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Rows (confirmed: role="menuitem" class="... contextMenuItem") */
+.contextMenu .contextMenuItem {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px !important;
+    border-radius: var(--mr-radius-lg);
+    color: var(--mr-text) !important;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 80ms linear;
+}
+
+.contextMenu .contextMenuItem:hover,
+.contextMenu .contextMenuItem:focus {
+    background: var(--mr-hover) !important;
+}
+
+/* Divider lines (<hr class="... MenuItem Separator">) */
+.contextMenu .Separator {
+    height: 1px !important;
+    margin: 4px 0 !important;
+    border: 0 !important;
+    background: var(--mr-line) !important;
+}
+
+/* Dropdown buttons. Steam fills the label and the arrow with separate translucent white
+   blocks, which show as a lighter rectangle inside the rounded button. */
+.DialogDropDown {
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-input) !important;
+    box-shadow: none !important;
+    transition: border-color var(--mr-ease), background-color var(--mr-ease);
+}
+
+.DialogDropDown:hover {
+    border-color: var(--mr-line-hover) !important;
+    background: var(--mr-hover) !important;
+}
+
+.DialogDropDown .DialogDropDown_CurrentDisplay,
+.DialogDropDown .DialogDropDown_Arrow {
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+/* Dropdown lists ("Sort by", Settings pickers...). Steam draws these inside the window,
+   not as a menu window: grey panel, square corners, white highlight. Match the menus above.
+   Steam paints the panel with ".DesktopUI .DialogMenuPosition > div {... !important}",
+   so the panel rule needs that scope to win. */
+.DialogDropDownMenu,
+.DesktopUI .DialogMenuPosition > div.DialogDropDownMenu {
+    padding: 4px !important;
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-shadow-lg) !important;
+    animation: mr-pop 120ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Rows: the menu's own children. Steam hashes DialogDropDownMenu_Item and Millennium
+   does not translate that name, so a rule naming it matches nothing, and the rows
+   kept Steam's near-white text on the light menu. */
+.DialogDropDownMenu > *,
+.DialogDropDownMenu .DialogDropDownMenu_Item {
+    min-height: 32px;
+    border-radius: var(--mr-radius-lg) !important;
+    background: transparent !important;
+    color: var(--mr-text) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+.DialogDropDownMenu > :hover,
+.DialogDropDownMenu > :focus,
+.DialogDropDownMenu > .gpfocus,
+.DialogDropDownMenu .DialogDropDownMenu_Item:hover,
+.DialogDropDownMenu .DialogDropDownMenu_Item:focus,
+.DialogDropDownMenu .DialogDropDownMenu_Item.gpfocus {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+    outline: none !important;
+}
+
+/* Online / Away / Invisible / Offline rows in the Friends menu */
+.contextMenu .StatusEntry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

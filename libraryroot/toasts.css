@@ -1,0 +1,38 @@
+/* Meridian · toasts, notifications and find bar
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 7. Toasts, notifications and find bar ==========
+   Notification pop-ups, the notifications menu, the in-game overlay browser
+   and the Ctrl+F find bar also load this file. */
+
+/* One notification pop-up in the corner of the screen */
+.DesktopToastTemplate {
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-lg) !important;
+    overflow: hidden;
+}
+
+.DesktopToastTemplate .Title {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+}
+
+.DesktopToastTemplate .StandardNotificationDescription,
+.DesktopToastTemplate .StandardNotificationSubText {
+    color: var(--mr-muted) !important;
+}
+
+/* Unread rows in the bell menu */
+.StandardTemplateContainer.Unread {
+    background: var(--mr-raised) !important;
+}
+
+/* Ctrl+F bar on Store/Community pages */
+.FindBar {
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-surface) !important;
+}

@@ -12,7 +12,7 @@
     --mr-rail-w: 220px;
     /* Room left under the nav items for the docked bottom bar (section 3) */
     --mr-dock-h: 160px;
-    /* Navigation items (libraryroot.custom.css): taller rows and a larger avatar in the sidebar */
+    /* Navigation items (libraryroot/chrome.css): taller rows and a larger avatar in the sidebar */
     --mr-nav-h: 36px;
     --mr-nav-gap: 10px;
     --mr-nav-avatar: 28px;
@@ -77,7 +77,7 @@
 
 /* ========== 2. Rail contents ==========
    Row 1: your profile with back / forward beside it. Then one nav item per row.
-   How an item looks (icon, label, selected fill) is in libraryroot.custom.css,
+   How an item looks (icon, label, selected fill) is in libraryroot/chrome.css,
    shared with the Top tabs layout; this file only places the items. */
 
 .SuperNavBar .SuperNav {

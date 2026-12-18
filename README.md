@@ -85,10 +85,11 @@ Light mode covers the main window, menus, dialogs, the friends and chat windows,
 | File | Styles |
 | --- | --- |
 | `tokens.css` | Every color, corner radius, shadow and font, as CSS variables. All the stylesheets below import it |
-| `libraryroot.custom.css` | The main window, the navigation items, library, game pages, menus, dialogs and notifications |
+| `libraryroot.custom.css` | The main window, the navigation items, library, game pages, menus, dialogs and notifications. It only imports the files in `libraryroot/`, in cascade order |
+| `libraryroot/*.css` | One file per area: `global`, `chrome` (title bar and navigation), `content`, `bottom-bar`, `menus`, `dialogs`, `millennium` (Millennium's settings and a theme's options sheet), `notes` (the note editor window), `toasts`, `library`, `game-page`, `library-home`, `downloads` |
 | `layouts/rail.css` | Where the navigation goes in the left sidebar layout (only when **Navigation** is **Left rail**) |
 | `layouts/tabs.css` | Where the navigation goes in the top row layout, and the game list as a sidebar (only when **Navigation** is **Top tabs**) |
-| `sidebar/blended.css`, `sidebar/in-rail.css`, `sidebar/top-bar.css` | Where the Library's game list goes (one of them is loaded when **Library sidebar** is not **Side panel**) |
+| `sidebar/blended.css`, `sidebar/in-rail.css`, `sidebar/folder.css`, `sidebar/top-bar.css` | Where the Library's game list goes (one of them is loaded when **Library sidebar** is not **Side panel**) |
 | `libraryroot.custom.js` | Adds the Library and Downloads headings, your avatar and the Downloads item in the navigation, and the Ctrl+K search shortcut. Opens the Store / Library / Community / profile menus on right-click instead of on hover |
 | `friends.custom.css` | Friends list and chat windows |
 | `webkit.css` | Store and Community web pages |

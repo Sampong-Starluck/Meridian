@@ -1,7 +1,7 @@
 {
     "name": "Meridian",
     "description": "Calm, modern theme with a web-app feel, in dark, light or following Windows: neutral or accent-tinted surfaces, hairline borders, one accent color, clearer hierarchy.",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "author": "Starluck",
     "tags": [
         "Dark",
@@ -40,7 +40,7 @@
             }
         },
         "Library sidebar": {
-            "description": "Where the Library's game list goes. Side panel keeps it as its own column inside the page. Blended puts it on the same dark ground as the navigation, with no line between them. In the rail moves it into the left sidebar under the navigation items (Left rail only). Top bar puts Home, the view picker and search in a row above the page, and the game list drops down from it.",
+            "description": "Where the Library's game list goes. Side panel keeps it as its own column inside the page. Blended puts it on the same dark ground as the navigation, with no line between them. In the rail moves it into the left sidebar under the navigation items (Left rail only). Folder makes Library a folder in the left sidebar: pressing it unfolds the game list right under it, and pressing it again on Library home folds it away; Millennium's settings pages unfold the same way under the Millennium item (Left rail only). Top bar puts Home, the view picker and search in a row above the page, and the game list drops down from it.",
             "tab": "Layout",
             "default": "Side panel",
             "values": {
@@ -59,6 +59,14 @@
                             "^Steam$"
                         ],
                         "src": "sidebar/in-rail.css"
+                    }
+                },
+                "Folder": {
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "sidebar/folder.css"
                     }
                 },
                 "Top bar": {

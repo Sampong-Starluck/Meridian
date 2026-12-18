@@ -1,0 +1,313 @@
+/* Meridian · Library home: shelves and What's New
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 10. Library home (mockup: "Library") ========== */
+
+/* The page wrapper above Library home carries Steam's grey gradient; it shows behind the heading */
+.LibraryHome,
+.AppDetailsMain > div:has(> .InnerContainer > .LibraryHome) {
+    background: var(--mr-bg) !important;
+}
+
+/* Flat covers: no glare sweep. A faint inner edge keeps dark artwork from melting into
+   the page, and hover / focus swap it for a ring in the accent, set off by a gap. */
+.LibraryHome .LibraryItemBoxShine {
+    display: none !important;
+}
+
+.LibraryHome .LibraryItemBox {
+    outline: 1px solid var(--mr-cover-ring);
+    outline-offset: -1px;
+    transition: box-shadow var(--mr-ease);
+}
+
+.LibraryHome .Draggable:hover .LibraryItemBox,
+.LibraryHome .Focusable:focus-visible .LibraryItemBox {
+    box-shadow: 0 0 0 2px var(--mr-bg), 0 0 0 4px var(--mr-a) !important;
+}
+
+/* Preview card that opens beside a cover on hover: a popover, like the menus.
+   Steam fills it with grey and a blurred copy of the cover. */
+.AppPortraitHover {
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: 0 0 0 1px var(--mr-line-strong), var(--mr-shadow-lg) !important;
+    overflow: hidden;
+    animation: mr-pop 120ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.AppPortraitHover .CapsuleBackgroundContainer {
+    display: none !important;
+}
+
+/* The screenshot fades out at the bottom; Steam puts 10% black behind it, which shows
+   as a grey band on a light card. Fade straight into the card instead. */
+.AppPortraitHover .ScreenshotCrossfade {
+    background: transparent !important;
+}
+
+.AppPortraitHover .AppTitle {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.AppPortraitHover .PlaytimeDetails {
+    color: var(--mr-text) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.AppPortraitHover .PlaytimeDetails .Header {
+    color: var(--mr-muted) !important;
+    font-weight: 500;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* "Jump back in" (Recent Games) tiles: a card with a flat footer */
+.LibraryHome .RecentGame .LibraryItemBox {
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+}
+
+.LibraryHome .RecentGameFooter {
+    background: var(--mr-surface) !important;
+    border-top: 1px solid var(--mr-line);
+}
+
+.LibraryHome .RecentGameFooter .FooterBlurImageContainer {
+    display: none !important;
+}
+
+.LibraryHome .PlaytimeDetails.PlayedRecent,
+.LibraryHome .PlaytimeDetails.PlayedTotal {
+    color: var(--mr-text) !important;
+}
+
+.LibraryHome .AddedDate,
+.LibraryHome .PlayNextSubHead {
+    color: var(--mr-muted) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* Round Play / Download button on recent tiles */
+.LibraryHome .LibraryItemActionButton {
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-a) !important;
+    color: var(--mr-on-a) !important;
+    box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.25), var(--mr-shadow-lg) !important;
+}
+
+.LibraryHome .LibraryItemActionButton svg {
+    fill: currentColor;
+}
+
+/* What's New: event cards */
+.UpdatesContainer {
+    background: var(--mr-bg) !important;
+}
+
+.UpdatesContainer .HeaderPageControls .Name {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.UpdatesContainer .EventTime {
+    color: var(--mr-muted) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* One What's New item: date, image and title in a single card */
+.UpdatesContainer .PartnerEventRowCapsule {
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+    transition: border-color var(--mr-ease), background-color var(--mr-ease);
+}
+
+.UpdatesContainer .PartnerEventRowCapsule:hover {
+    border-color: var(--mr-line-strong);
+    background: color-mix(in oklab, var(--mr-surface) 70%, var(--mr-raised)) !important;
+}
+
+/* The image block inside the card */
+.UpdatesContainer .PartnerEventRowCapsule_Container {
+    border-radius: var(--mr-radius-md);
+    overflow: hidden;
+}
+
+.UpdatesContainer .EventSummaryType {
+    color: var(--mr-a) !important;
+}
+
+.UpdatesContainer .PartnerEventRowCapsule_TextTitle {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+}
+
+.UpdatesContainer .GameName {
+    color: var(--mr-muted) !important;
+}
+
+/* The game's icon and name under each card. Steam writes white at 40-80% on a 20%
+   grey chip, which vanished on the light card. The name's own class is hashed and
+   unmapped, so the color goes on the chip and everything in it. */
+.UpdatesContainer .GameIconAndName {
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-raised) !important;
+}
+
+.UpdatesContainer .GameIconAndName,
+.UpdatesContainer .GameIconAndName * {
+    color: var(--mr-muted) !important;
+}
+
+.UpdatesContainer .GameIconAndName:hover,
+.UpdatesContainer .GameIconAndName:hover * {
+    color: var(--mr-text) !important;
+}
+
+/* Page arrows on What's New and the shelves */
+.HeaderPageControls .PageLeft,
+.HeaderPageControls .PageRight,
+.ShowcaseHeader .PageButtons .PageLeft,
+.ShowcaseHeader .PageButtons .PageRight {
+    border-radius: 6px;
+    color: var(--mr-muted);
+}
+
+.HeaderPageControls .PageLeft:not(.Disabled):hover,
+.HeaderPageControls .PageRight:not(.Disabled):hover,
+.ShowcaseHeader .PageButtons .PageLeft:not(.Disabled):hover,
+.ShowcaseHeader .PageButtons .PageRight:not(.Disabled):hover {
+    background: var(--mr-raised);
+    color: var(--mr-text);
+}
+
+/* "Add shelf": a dashed outline, the usual shape for "add something here" */
+.LibraryHome .AddShowcase {
+    border: 1px dashed var(--mr-line-hover);
+    border-radius: var(--mr-radius-lg) !important;
+    background: transparent !important;
+    color: var(--mr-muted) !important;
+    transition: border-color var(--mr-ease), background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.LibraryHome .AddShowcase:not(.Disabled):hover {
+    border-color: var(--mr-a);
+    background: var(--mr-a-soft) !important;
+    color: var(--mr-text) !important;
+}
+
+.LibraryHome .AddShowcaseRow .Rule {
+    background: var(--mr-line) !important;
+}
+
+/* Shelf titles ("Recent Games", "Play Next") read as headings, not dropdowns */
+.ShowcaseHeader .DialogDropDown_CurrentDisplay {
+    color: var(--mr-text) !important;
+    font-weight: 600 !important;
+}
+
+/* Shelf picker reads as the shelf's heading (mockup: "Jump back in") */
+.ShowcaseHeader .CollectionDropDown .DialogDropDown {
+    padding: 0 8px 0 2px !important;
+    border: 0 !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ShowcaseHeader .CollectionDropDown .DialogDropDown_CurrentDisplay {
+    font-size: 15px !important;
+}
+
+.ShowcaseHeader .CollectionDropDown .DialogDropDown:hover {
+    background: var(--mr-hover) !important;
+}
+
+/* Sort menus: compact select boxes */
+.SortingDropDown .DialogDropDown {
+    height: 28px !important;
+    padding: 0 10px !important;
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-input) !important;
+    box-shadow: var(--mr-shadow-xs) !important;
+}
+
+.SortingDropDown .DialogDropDown:hover {
+    border-color: var(--mr-line-hover) !important;
+    background: var(--mr-hover) !important;
+}
+
+/* Thin rule next to shelf titles */
+.ShowcaseHeader .Rule {
+    background: var(--mr-line) !important;
+}
+
+/* Page heading with a summary line on Library home and Downloads (mockup: "Library", "Downloads").
+   libraryroot.custom.js adds the element; Steam has no heading of its own there. */
+.mr-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 20px 24px 8px;
+}
+
+.mr-page-head h1 {
+    margin: 0;
+    color: var(--mr-text) !important;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 32px;
+}
+
+/* The summary: one small badge per fact ("17 games", "7 installed") */
+.mr-page-head p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+}
+
+.mr-page-head p:empty {
+    display: none;
+}
+
+.mr-badge {
+    padding: 0 8px;
+    border-radius: var(--mr-radius-md);
+    background: var(--mr-hover);
+    box-shadow: inset 0 0 0 1px var(--mr-line);
+    /* !important: the Downloads page tints its text */
+    color: var(--mr-muted) !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 22px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Something is happening right now ("Downloading") */
+.mr-badge.mr-live {
+    background: var(--mr-a-soft);
+    box-shadow: inset 0 0 0 1px var(--mr-a-ring);
+    color: var(--mr-a) !important;
+}
+
+/* Downloads: the speed card sits closer under its heading */
+.DownloadsPage > .mr-page-head + .TopSection {
+    padding-top: 16px !important;
+}

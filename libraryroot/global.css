@@ -1,0 +1,165 @@
+/* Meridian · global: font, text color, focus ring, scrollbars, buttons, text fields
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 1. Global ========== */
+
+/* No background on body: menu windows are transparent, and a body color
+   would show square corners behind the rounded menus. */
+body {
+    font-family: var(--mr-font) !important;
+    color: var(--mr-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Steam sets its grey (#acb2b8) on the window frame and lets most text inherit it.
+   The theme's muted grey instead, so inherited text reads in light mode too. */
+.OuterFrame {
+    color: var(--mr-muted);
+}
+
+::selection {
+    background: var(--mr-a);
+    color: var(--mr-on-a);
+}
+
+:focus-visible {
+    outline: 2px solid var(--mr-a) !important;
+    outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mr-line-strong) padding-box;
+    border: 3px solid transparent;
+    border-radius: var(--mr-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--mr-line-hover);
+}
+
+/* Buttons. Secondary by default: a raised grey with a one-pixel top highlight. */
+.DialogButton {
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-raised) !important;
+    color: var(--mr-text) !important;
+    font-weight: 500;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs) !important;
+    transition: background-color var(--mr-ease), filter var(--mr-ease);
+}
+
+.DialogButton:hover {
+    background: var(--mr-raised-hover) !important;
+}
+
+/* Steam lays a square-cornered layer with a big drop shadow under its buttons, which
+   shows as a dark square around the rounded button */
+.DialogButton::before {
+    border-radius: inherit !important;
+    box-shadow: none !important;
+}
+
+/* The main action in a dialog ("OK", "Save", "Install") is the only filled accent button */
+.DialogButton.Primary {
+    background: var(--mr-a) !important;
+    color: var(--mr-on-a) !important;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.25), var(--mr-shadow-xs) !important;
+}
+
+.DialogButton.Primary:hover {
+    background: var(--mr-a) !important;
+    filter: brightness(1.1);
+}
+
+.DialogButton:disabled,
+.DialogButton.Disabled {
+    opacity: 0.5;
+    filter: none;
+}
+
+/* Text fields: a faint fill, a hairline, and a soft accent halo on focus */
+.DialogInput,
+textarea,
+input[type="text"],
+input[type="search"] {
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-input) !important;
+    color: var(--mr-text) !important;
+    transition: border-color var(--mr-ease), box-shadow var(--mr-ease);
+}
+
+.DialogInput::placeholder,
+textarea::placeholder,
+input[type="text"]::placeholder,
+input[type="search"]::placeholder {
+    color: var(--mr-subtle) !important;
+    font-style: normal !important;
+    opacity: 1 !important;
+}
+
+.DialogInput:focus,
+textarea:focus,
+input[type="text"]:focus,
+input[type="search"]:focus {
+    border-color: var(--mr-a) !important;
+    box-shadow: 0 0 0 3px var(--mr-a-ring) !important;
+    outline: none !important;
+}
+
+/* Checkboxes. Steam fills them with 27% black and a dark inner shadow (a black square
+   on a light page) and draws the tick as a white-to-blue gradient stroke. Here: a field
+   like the text fields, filled with the accent once ticked (.Active), the tick in the
+   color that reads on the accent. */
+.DialogCheckbox {
+    border-radius: var(--mr-radius-sm) !important;
+    background: var(--mr-input) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line-strong) !important;
+    transition: background-color var(--mr-ease), box-shadow var(--mr-ease);
+}
+
+.DialogCheckbox:not(.Disabled):hover,
+.DialogCheckbox_Container:hover .DialogCheckbox:not(.Disabled) {
+    background: var(--mr-hover) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line-hover) !important;
+}
+
+.DialogCheckbox.Active {
+    background: var(--mr-a) !important;
+    box-shadow: none !important;
+}
+
+.DialogCheckbox .SVGIcon_DialogCheck path {
+    stroke: var(--mr-on-a) !important;
+}
+
+/* Sentence case instead of Steam's ALL CAPS, in one place */
+.RootMenuButton,
+.SuperNavMenu .MenuButton,
+.BottomBar .Text,
+.DownloadStatus .Queue,
+.contextMenu .contextMenuItem {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

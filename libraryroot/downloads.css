@@ -1,0 +1,157 @@
+/* Meridian · Downloads page
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 11. Downloads (mockup: "Downloads") ========== */
+
+.DownloadsPage {
+    background: var(--mr-bg) !important;
+}
+
+/* Speed graph and the current download: one card at the top */
+.DownloadsPage .TopSection {
+    padding: 20px 24px 0;
+}
+
+.DownloadsPage .TopSection > .Section {
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+    overflow: hidden;
+}
+
+/* With nothing downloading Steam fills the card with a blue gradient */
+.DownloadsPage .HeroAndLogo.Empty {
+    background: none !important;
+}
+
+/* Fade from the card color over the game art, instead of Steam's navy */
+.DownloadsPage .TopSection .Gradient {
+    background: linear-gradient(to right, var(--mr-surface) 0%, var(--mr-surface) 35%, transparent 100%) !important;
+}
+
+.DownloadsPage .DownloadGraph svg path:not(.GraphLine) {
+    fill: var(--mr-a) !important;
+    opacity: 0.55;
+}
+
+.DownloadsPage .GraphLine {
+    stroke: var(--mr-ok) !important;
+}
+
+.DownloadsPage .LegendBox.Disk {
+    background: var(--mr-ok) !important;
+}
+
+.DownloadsPage .DownloadGraphStats,
+.DownloadsPage .DownloadGraphStats * {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* Speeds are numbers that tick: fixed-width digits keep them from jittering */
+.DownloadsPage .DownloadGraphStats .Figure {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Settings gear: outlined square button */
+.DownloadsPage .SettingsButton .DialogButton,
+.DownloadsPage .SectionItemButtons .DialogButton {
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-input) !important;
+    box-shadow: var(--mr-shadow-xs) !important;
+    color: var(--mr-text) !important;
+}
+
+.DownloadsPage .SettingsButton .DialogButton:hover,
+.DownloadsPage .SectionItemButtons .DialogButton:hover {
+    background: var(--mr-active) !important;
+}
+
+/* "Up Next (0)", "Scheduled (1)" */
+.DownloadsPage .ItemListWrapper {
+    padding: 0 8px;
+}
+
+.DownloadsPage .SectionTitle {
+    color: var(--mr-text) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Steam colors the "Up Next" / "Completed" label itself white */
+.DownloadsPage .SectionTitle .Title {
+    color: inherit !important;
+}
+
+.DownloadsPage .LegendText {
+    color: var(--mr-muted) !important;
+}
+
+.DownloadsPage .SectionTitle .Rule {
+    background: var(--mr-line) !important;
+}
+
+.DownloadsPage .EmptyTransfers .Text,
+.DownloadsPage .EmptyQueue .Text {
+    color: var(--mr-muted) !important;
+    font-size: 13px;
+}
+
+/* One queued game per card */
+.DownloadsPage .SectionItem {
+    margin-bottom: 8px;
+    padding: 10px 14px 10px 10px;
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-xl);
+    background: var(--mr-surface) !important;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+    box-sizing: border-box;
+    transition: border-color var(--mr-ease);
+}
+
+.DownloadsPage .SectionItem:hover {
+    border-color: var(--mr-line-strong);
+}
+
+.DownloadsPage .SectionItem .LibraryItemBox {
+    border-radius: var(--mr-radius-md) !important;
+}
+
+.DownloadsPage .SectionItem .LibraryItemBoxShine {
+    display: none !important;
+}
+
+.DownloadsPage .DownloadItemName .Name {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+}
+
+.DownloadsPage .SectionItemStatus {
+    color: var(--mr-muted) !important;
+    font-size: 12px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.DownloadsPage .PatchNotes,
+.DownloadsPage .PatchNotes .Text {
+    color: var(--mr-a) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.DownloadsPage .PatchNotes svg {
+    fill: currentColor;
+}
+
+/* Progress bars on active downloads. Steam colors them with variables. */
+.DownloadsPage {
+    --color-progress-bar-foreground: var(--mr-a);
+    --color-progress-bar-background: var(--mr-line);
+}

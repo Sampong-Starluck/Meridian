@@ -1,0 +1,473 @@
+/* Meridian · Millennium: its settings page and a theme's options sheet
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ---- Millennium settings (Steam menu > Millennium, route /millennium/settings) ----
+   Millennium builds its settings from Steam's settings parts (PagedSettingsDialog,
+   Field, SettingsDialogSubHeader) and shows them inside the main window's page card.
+   Scoped to its own .MillenniumSettings root, so Steam's Settings window keeps the
+   look above. Millennium's stylesheet is a <style> in the body, after this file, so
+   where it sets the same property with !important the selector is doubled.
+   - The page list is a section nav on the page color, not a second dark sidebar
+     next to the rail.
+   - The page is a readable column, so a toggle sits near its label.
+   - Each section's rows join into one card with hairline rows between them. */
+
+.MillenniumSettings {
+    /* Millennium's own variables, used by its theme, plugin and log rows */
+    --MillenniumText-Font: var(--mr-font);
+    --MillenniumTextColor-Normal: var(--mr-text);
+    --MillenniumTextColor-Muted: var(--mr-muted);
+    --MillenniumTextColor-Error: var(--mr-danger);
+    --MillenniumTextColor-Success: var(--mr-ok);
+    --MillenniumControls-BorderRadius: var(--mr-radius-lg);
+    --mr-ms-row: color-mix(in oklab, var(--mr-surface), var(--mr-text) 3%);
+    border-top: 0 !important;
+    background: var(--mr-bg) !important;
+    font-family: var(--mr-font);
+}
+
+/* Section nav */
+.MillenniumSettings .PageListColumn {
+    padding: 28px 0 24px !important;
+    border-right: 1px solid var(--mr-line) !important;
+    background: transparent !important;
+}
+
+.MillenniumSettings .PagedSettingsDialog_Title {
+    margin: 0 0 12px !important;
+    padding: 0 22px !important;
+    font-size: 15px !important;
+    line-height: 32px !important;
+}
+
+.MillenniumSettings .PagedSettingsDialog_PageList {
+    padding: 0 12px 24px !important;
+}
+
+.MillenniumSettings .PagedSettingsDialog_PageListItem {
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0 0 2px !important;
+    padding: 0 10px !important;
+    font-size: 14px !important;
+    font-weight: 500;
+}
+
+.MillenniumSettings .PageListItem_Icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 10px 0 0 !important;
+    color: inherit !important;
+}
+
+.MillenniumSettings .PageListItem_Icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.MillenniumSettings .PagedSettingsDialog_PageListItem.Active .PageListItem_Icon {
+    color: var(--mr-a) !important;
+}
+
+.MillenniumSettings .PageListSeparator {
+    height: 1px !important;
+    margin: 8px 10px !important;
+}
+
+/* The page */
+.MillenniumSettings .PagedSettingDialog_ContentColumn,
+.MillenniumSettings .DialogContentTransition {
+    background: var(--mr-bg) !important;
+}
+
+.MillenniumSettings .DialogContent.PagedSettingsDialog_PageContent {
+    padding: 28px 40px 0 !important;
+}
+
+/* 760px of rows plus the body's right padding, which keeps the scrollbar off them.
+   The 4px on the left, pulled back by the margin, keeps focus rings at the left edge
+   from being clipped (see dialogs.css). */
+.MillenniumSettings.MillenniumSettings .DialogContent_InnerWidth {
+    max-width: 776px !important;
+    margin: 0 0 0 -4px !important;
+    padding-left: 4px !important;
+}
+
+.MillenniumSettings .DialogHeader {
+    margin: 0 0 12px !important;
+    font-size: 24px !important;
+    line-height: 32px !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Top padding: Steam fades the body's top edge (SettingsDialogBodyFade), which
+   would dim the first section title. The 4px on the left: see the page box above. */
+.MillenniumSettings .DialogBody {
+    margin-left: -4px !important;
+    padding: 12px 16px 48px 4px !important;
+}
+
+/* Sections: a small muted title over a card of rows */
+.MillenniumSettings .DialogControlsSection {
+    margin: 0 !important;
+}
+
+.MillenniumSettings .DialogControlsSection + .DialogControlsSection {
+    margin-top: 28px !important;
+}
+
+.MillenniumSettings .SettingsDialogSubHeader {
+    margin: 0 0 8px !important;
+    padding: 0 2px !important;
+    color: var(--mr-muted) !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+}
+
+/* Rows. Neighbouring rows share one border line (the -1px), and only the first and
+   last of a run keep their rounded corners, so a run reads as one card. */
+.MillenniumSettings .Field.Background {
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    border: 1px solid var(--mr-line) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+    transition: background-color var(--mr-ease);
+}
+
+.MillenniumSettings .Field.Background:hover {
+    background: var(--mr-ms-row) !important;
+}
+
+.MillenniumSettings .Field.Background + .Field.Background {
+    margin-top: -1px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+.MillenniumSettings .Field.Background:has(+ .Field.Background) {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.MillenniumSettings .Field::after {
+    display: none !important;
+}
+
+.MillenniumSettings .FieldLabel {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+}
+
+.MillenniumSettings .FieldDescription {
+    margin-top: 2px !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
+}
+
+.MillenniumSettings .FieldDescription a {
+    color: var(--mr-muted) !important;
+    text-decoration: none;
+}
+
+.MillenniumSettings .FieldDescription a:hover {
+    color: var(--mr-a) !important;
+}
+
+/* A row and a titled section next to each other (Quick CSS): the same gap as
+   between two sections */
+.MillenniumSettings .Field.Background + .DialogControlsSection,
+.MillenniumSettings .DialogControlsSection:not(.MillenniumButtonsSection) + .Field.Background {
+    margin-top: 28px !important;
+}
+
+/* Read-only values ("0.04 KB") at the description size, not Steam's 16px */
+.MillenniumSettings .FieldChildrenInner {
+    gap: 8px !important;
+    color: var(--mr-muted);
+    font-size: 13px;
+}
+
+/* Controls at one height */
+.MillenniumSettings .DialogDropDown {
+    box-sizing: border-box;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 8px 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+}
+
+.MillenniumSettings input.DialogInput {
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+}
+
+.MillenniumSettings .MillenniumButton.DialogButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0 !important;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+}
+
+.MillenniumSettings .MillenniumIconButton.DialogButton {
+    width: 32px;
+    padding: 0 !important;
+}
+
+.MillenniumSettings .MillenniumButton.DialogButton svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* "Install a theme", "Open folder" and other buttons above a list */
+.MillenniumSettings .MillenniumButtonsSection {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px !important;
+}
+
+/* Millennium stretches these across the page; here they are buttons of their own width */
+.MillenniumSettings .MillenniumButtonsSection > .DialogButton {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+/* Theme and plugin rows */
+.MillenniumSettings .MillenniumItem_Version {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: var(--mr-radius-full);
+    background: var(--mr-raised);
+    color: var(--mr-muted) !important;
+    font-size: 11px !important;
+    font-weight: 500;
+}
+
+/* Updates and Logs with nothing to show */
+.MillenniumSettings .MillenniumPlaceholder_Container {
+    gap: 6px;
+}
+
+.MillenniumSettings .MillenniumPlaceholder_Icon {
+    width: 40px;
+    margin-bottom: 6px;
+    color: var(--mr-subtle);
+}
+
+.MillenniumSettings .MillenniumPlaceholder_Header {
+    font: 600 16px/24px var(--mr-font) !important;
+}
+
+.MillenniumSettings .MillenniumPlaceholder_Text {
+    max-width: 360px;
+    font: 400 14px/20px var(--mr-font) !important;
+}
+
+/* Log viewer */
+.MillenniumSettings .MillenniumLogs_Text {
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-radius-lg);
+    background: var(--mr-surface);
+    color: var(--mr-text) !important;
+    font-family: var(--mr-mono) !important;
+    font-size: 12px;
+}
+
+/* ---- Millennium's theme options sheet (Themes > a theme's menu > Configure) ----
+   A sheet that slides in at the right of the main window, with the theme's options
+   as Steam settings rows. Millennium paints it in Steam's dark slate whatever the
+   mode, so in light mode it was a dark panel holding white dropdowns. Here it takes
+   the theme's colors, like the settings page. Each row puts its name and control on
+   one line and the description under both, across the row: the sheet is narrow,
+   and side by side the description wrapped to a few words a line. */
+
+/* A floating panel: level with the top of the page card, a gutter off the window's
+   right and bottom edges, all corners rounded, a hairline edge. Millennium slides the
+   sheet out by its own width, so the box itself stays against the window's edge and
+   the gutter is a transparent border (the ground stops at it, background-clip). Each
+   corner's radius is the border width on that side plus 12px, so the panel's own
+   corners are 12px; the hairline is an inset shadow, which follows them. */
+.MillenniumDesktopSidebar.MillenniumDesktopSidebar {
+    --MillenniumText-Font: var(--mr-font);
+    --MillenniumTextColor-Normal: var(--mr-text);
+    --MillenniumTextColor-Muted: var(--mr-muted);
+    --MillenniumControls-BorderRadius: var(--mr-radius-lg);
+    --sidebar-width: 368px;
+    --mr-sheet-top: 46px;
+    box-sizing: border-box;
+    border-style: solid !important;
+    border-color: transparent !important;
+    border-width: var(--mr-sheet-top) var(--mr-gutter) var(--mr-gutter) 0 !important;
+    border-radius: var(--mr-radius-xl) calc(var(--mr-gutter) + var(--mr-radius-xl)) calc(var(--mr-gutter) + var(--mr-radius-xl)) var(--mr-radius-xl) /
+        calc(var(--mr-sheet-top) + var(--mr-radius-xl)) calc(var(--mr-sheet-top) + var(--mr-radius-xl)) calc(var(--mr-gutter) + var(--mr-radius-xl)) calc(var(--mr-gutter) + var(--mr-radius-xl)) !important;
+    background: var(--mr-bg) padding-box !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line-strong) !important;
+    filter: drop-shadow(0 12px 24px oklch(0 0 0 / 0.18));
+    color: var(--mr-muted) !important;
+    font-family: var(--mr-font);
+}
+
+/* Title: back button and name, a hairline under them. Millennium pads it down past
+   the title bar (65px), which the panel now starts below. It also sets the title and
+   the picker below apart with wide dark shadows, which showed as black bands. */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title {
+    margin: 0 1px !important;
+    border-bottom: 1px solid var(--mr-line) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--mr-text) !important;
+    padding: 16px 16px 16px 18px !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_TitleButtons .MillenniumIconButton.DialogButton {
+    width: 32px;
+    min-width: 0 !important;
+    height: 32px;
+    padding: 0 !important;
+    border: 1px solid var(--mr-line-strong) !important;
+    background: var(--mr-surface) !important;
+    color: var(--mr-text) !important;
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_TitleButtons .MillenniumIconButton.DialogButton:hover {
+    background: var(--mr-hover) !important;
+}
+
+/* The section picker over the rows */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorHeader {
+    padding: 16px 20px 12px !important;
+    box-shadow: none !important;
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorHeader .DialogDropDown {
+    box-sizing: border-box;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 10px 0 12px !important;
+    background: var(--mr-surface) !important;
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorContent {
+    padding: 0 12px 0 20px !important;
+}
+
+/* Top padding: Steam fades the body's top edge, which would dim the first row */
+.MillenniumDesktopSidebar .DialogBody {
+    padding: 4px 8px 24px 0 !important;
+}
+
+/* Rows, joined into one card like the settings page */
+.MillenniumDesktopSidebar .Field.Background {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    border: 1px solid var(--mr-line) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+}
+
+.MillenniumDesktopSidebar .Field.Background + .Field.Background {
+    margin-top: -1px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+.MillenniumDesktopSidebar .Field.Background:has(+ .Field.Background) {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.MillenniumDesktopSidebar .Field::after {
+    display: none !important;
+}
+
+/* Name and control on the first line, the description across the row under them */
+.MillenniumDesktopSidebar .FieldLeftColumn {
+    display: contents !important;
+}
+
+.MillenniumDesktopSidebar .FieldLabelRow {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.MillenniumDesktopSidebar .FieldRightColumn {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.MillenniumDesktopSidebar .FieldDescription {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 8px !important;
+    color: var(--mr-muted) !important;
+    font-size: 13px !important;
+    line-height: 19px !important;
+}
+
+.MillenniumDesktopSidebar .FieldLabel {
+    color: var(--mr-text) !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 600 !important;
+}
+
+.MillenniumDesktopSidebar .FieldChildrenInner {
+    color: var(--mr-muted);
+    font-size: 13px;
+}
+
+.MillenniumDesktopSidebar .Field .DialogDropDown {
+    box-sizing: border-box;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 8px 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+}
+
+/* The control's column is as wide as its content, and Steam's value text has no
+   width of its own (flex-basis 0), so it collapsed to nothing. */
+.MillenniumDesktopSidebar .Field .DialogDropDown {
+    min-width: 112px;
+}
+
+.MillenniumDesktopSidebar .DialogDropDown .DialogDropDown_CurrentDisplay {
+    flex: 1 1 auto !important;
+    margin-right: 6px;
+}

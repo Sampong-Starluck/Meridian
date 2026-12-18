@@ -1,0 +1,373 @@
+/* Meridian · window chrome: title bar, navigation (Library, Store, Community, Downloads, Millennium, profile)
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 2. Window chrome ========== */
+
+/* The title bar and the navigation share the darkest ground in both layouts;
+   the page below (or beside) them is the lighter panel. */
+.TopBar,
+.SuperNavBar {
+    background: var(--mr-rail) !important;
+    box-shadow: none !important;
+}
+
+/* Steam / View / Friends / Games / Help */
+.RootMenuButton {
+    border-radius: var(--mr-radius-md);
+    color: var(--mr-muted) !important;
+}
+
+.RootMenuButton:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+/* ---- Navigation: Library, Store, Community, Downloads, your profile ----
+   One look for both layouts: an icon and a label in a rounded row, filled in for the
+   page you are on. layouts/rail.css stacks the items in the sidebar, layouts/tabs.css
+   lines them up under the title bar. The sizes that differ between the two are the
+   variables --mr-nav-h, --mr-nav-gap and --mr-nav-avatar, set by the layout file.
+   Generic names (MenuButton, Selected) stay scoped under their parent. */
+.SuperNav .SuperNavMenu {
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0;
+}
+
+.SuperNav .SuperNavMenu .MenuButton {
+    display: flex !important;
+    align-items: center;
+    gap: var(--mr-nav-gap, 8px);
+    height: var(--mr-nav-h, 32px) !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border-radius: var(--mr-radius-lg);
+    box-sizing: border-box;
+    color: var(--mr-muted) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: var(--mr-nav-h, 32px) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.SuperNav .SuperNavMenu .MenuButton:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+.SuperNav .SuperNavMenu.Selected .MenuButton {
+    background: var(--mr-active) !important;
+    color: var(--mr-text) !important;
+}
+
+/* Steam underlines the selected item with ::after; the filled row replaces it */
+.SuperNav .SuperNavMenu .MenuButton::after {
+    display: none !important;
+}
+
+/* The profile item holds the name in a span; keep it on one line */
+.SuperNav .SuperNavMenu .MenuButton > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Icons, drawn with masks so they take the text color */
+.SuperNav .SuperNavMenu .MenuButton::before,
+.SuperNav .mr-rail-item::before {
+    content: "";
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    mask: var(--mr-icon) center / contain no-repeat;
+    -webkit-mask: var(--mr-icon) center / contain no-repeat;
+    transition: background-color var(--mr-ease);
+}
+
+/* The page you are on: its icon takes the accent */
+.SuperNav .SuperNavMenu.Selected .MenuButton::before {
+    background: var(--mr-a);
+}
+
+/* Steam's order in the page is Store, Library, Community, profile; the layout files
+   only move the items on screen, so these positions hold in both. */
+
+/* Store */
+.SuperNav .SuperNavMenu:nth-child(1 of .SuperNavMenu) .MenuButton {
+    --mr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E");
+}
+
+/* Library */
+.SuperNav .SuperNavMenu:nth-child(2 of .SuperNavMenu) .MenuButton {
+    --mr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");
+}
+
+/* Community */
+.SuperNav .SuperNavMenu:nth-child(3 of .SuperNavMenu) .MenuButton {
+    --mr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='3.5'/%3E%3Cpath d='M3 19c0-3 2.7-5 6-5s6 2 6 5'/%3E%3Cpath d='M16 5.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.3 3 5'/%3E%3C/svg%3E");
+}
+
+/* Anything after the profile: Steam adds "Console" in dev mode, a terminal prompt */
+.SuperNav .SuperNavMenu:nth-child(n+5 of .SuperNavMenu) .MenuButton {
+    --mr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='m7 9 3 3-3 3M12 15h5'/%3E%3C/svg%3E");
+}
+
+/* Profile: a tinted tile with a person glyph until the real avatar is known */
+.SuperNav .SuperNavMenu:nth-child(4 of .SuperNavMenu) .MenuButton::before {
+    flex-basis: var(--mr-nav-avatar, 20px);
+    width: var(--mr-nav-avatar, 20px);
+    height: var(--mr-nav-avatar, 20px);
+    border-radius: var(--mr-radius-md);
+    background: var(--mr-a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2309090B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center / 58% no-repeat;
+    box-shadow: 0 0 0 1px var(--mr-line-strong);
+    mask: none;
+    -webkit-mask: none;
+}
+
+/* Your real avatar once libraryroot.custom.js has found it */
+:root[data-mr-avatar] .SuperNav .SuperNavMenu:nth-child(4 of .SuperNavMenu) .MenuButton::before {
+    background: var(--mr-avatar) center / cover no-repeat;
+}
+
+/* Downloads item, added by libraryroot.custom.js. Same row as Steam's own items. */
+.SuperNav .mr-rail-item {
+    --mr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M4 20h16'/%3E%3C/svg%3E");
+    display: flex;
+    align-items: center;
+    gap: var(--mr-nav-gap, 8px);
+    height: var(--mr-nav-h, 32px);
+    padding: 0 10px;
+    border-radius: var(--mr-radius-lg);
+    box-sizing: border-box;
+    color: var(--mr-muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    /* The nav bar is a window-drag area; Steam's own items opt out of it. Without this
+       Windows takes a press on the item as the start of a window drag, and the click
+       never reaches the page. */
+    -webkit-app-region: no-drag;
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.SuperNav .mr-rail-item:hover {
+    background: var(--mr-hover);
+    color: var(--mr-text);
+}
+
+.SuperNav .mr-rail-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Queue count badge */
+.SuperNav .mr-rail-badge {
+    padding: 0 6px;
+    border-radius: var(--mr-radius-md);
+    background: var(--mr-active);
+    color: var(--mr-text);
+    font: 500 11px/20px var(--mr-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.SuperNav .mr-rail-badge:empty {
+    display: none;
+}
+
+/* Something is downloading right now */
+.SuperNav .mr-rail-item.mr-active .mr-rail-badge {
+    background: var(--mr-a-soft);
+    box-shadow: inset 0 0 0 1px var(--mr-a-ring);
+    color: var(--mr-a);
+}
+
+/* Millennium item, under Downloads: opens Millennium's settings. Sliders icon. */
+.SuperNav .mr-rail-item.mr-millennium {
+    --mr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1'/%3E%3Ccircle cx='15' cy='6' r='2'/%3E%3Ccircle cx='9' cy='12' r='2'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3C/svg%3E");
+}
+
+/* On the Downloads and Millennium pages Steam still marks Library as selected;
+   move the highlight to our own item (libraryroot.custom.js sets data-mr-route) */
+:root[data-mr-route] .SuperNav .SuperNavMenu.Selected .MenuButton {
+    background: transparent !important;
+    color: var(--mr-muted) !important;
+}
+
+:root[data-mr-route] .SuperNav .SuperNavMenu.Selected .MenuButton::before {
+    background: currentColor;
+}
+
+:root[data-mr-route] .SuperNav .SuperNavMenu.Selected .MenuButton:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+:root[data-mr-route="downloads"] .SuperNav .mr-downloads,
+:root[data-mr-route="millennium"] .SuperNav .mr-millennium {
+    background: var(--mr-active);
+    color: var(--mr-text);
+}
+
+:root[data-mr-route="downloads"] .SuperNav .mr-downloads::before,
+:root[data-mr-route="millennium"] .SuperNav .mr-millennium::before {
+    background: var(--mr-a);
+}
+
+/* Fold chevron on Library and Millennium: only "Library sidebar: Folder" shows it */
+.SuperNav .mr-fold {
+    display: none;
+}
+
+/* Back / forward: small icon buttons */
+.SuperNav .Arrow {
+    box-sizing: content-box;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    border-radius: var(--mr-radius-md);
+    color: var(--mr-muted) !important;
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.SuperNav .Arrow.Enabled:hover {
+    background: var(--mr-hover);
+    color: var(--mr-text) !important;
+}
+
+.SuperNav .Arrow.Disabled {
+    opacity: 0.35;
+}
+
+/* Taller title bar so the outlined buttons sit inside it with room above and below,
+   instead of touching the bottom border. Direct-child selector: the window buttons
+   hold another element called TitleBar. */
+.OuterFrame > .TopBar > .TitleBar {
+    height: 44px !important;
+    align-items: center !important;
+}
+
+.OuterFrame > .TopBar > .TitleBar > .RootMenuBar,
+.OuterFrame > .TopBar > .TitleBar > .DragArea,
+.OuterFrame > .TopBar > .TitleBar > .WindowControls {
+    height: 100% !important;
+    margin-top: 0 !important;
+}
+
+.OuterFrame > .TopBar > .TitleBar > .WindowControls > .title-area,
+.OuterFrame > .TopBar > .TitleBar > .WindowControls > .title-area > *,
+.OuterFrame > .TopBar > .TitleBar > .WindowControls .windowControlButton {
+    height: 100% !important;
+    max-height: none !important;
+}
+
+.OuterFrame > .TopBar > .TitleBar > .TitleBarControls {
+    height: auto !important;
+    margin: 0 8px 0 0 !important;
+}
+
+/* One height for every control: the bell was 2px taller than its neighbours */
+.TitleBarControls .Button,
+.TitleBarControls .AccountMenu {
+    box-sizing: border-box;
+    height: 28px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+/* Announcements, notifications, Big Picture: outlined square buttons (mockup: bell, gear) */
+.TitleBarControls .Button {
+    border: 1px solid var(--mr-line-strong);
+    border-radius: var(--mr-radius-md) !important;
+    background: transparent !important;
+    color: var(--mr-muted);
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.TitleBarControls .Button:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text);
+}
+
+/* Icons in the middle, and the three square buttons the same width */
+.TitleBarControls .Button.AnnouncementsButton,
+.TitleBarControls .Button.NotificationsButton,
+.TitleBarControls .Button.GamepadUIToggle {
+    position: relative;
+    justify-content: center !important;
+    align-items: center !important;
+    min-width: 32px;
+    padding: 0 8px !important;
+}
+
+/* Steam places the Big Picture icon 10px down for its taller button, so in the
+   theme's 28px button it sat near the top. Let the button center it instead. */
+.TitleBarControls .Button.GamepadUIToggle .Icon {
+    position: static !important;
+}
+
+/* Unread notifications keep Steam's green, in the theme's accent */
+.TitleBarControls .NotificationsButton:not(.NoNew) {
+    border-color: var(--mr-a);
+    background: var(--mr-a) !important;
+    color: var(--mr-on-a);
+}
+
+/* Avatar, name and wallet as one button, the same shape as its neighbours */
+.TitleBarControls .AccountMenu {
+    border: 1px solid var(--mr-line-strong);
+    border-radius: var(--mr-radius-md) !important;
+    background: transparent !important;
+    color: var(--mr-text);
+    overflow: hidden;
+    transition: background-color var(--mr-ease);
+}
+
+.TitleBarControls .AccountMenu:hover {
+    background: var(--mr-hover) !important;
+}
+
+.TitleBarControls .AccountMenu .avatarHolder,
+.TitleBarControls .AccountMenu img.avatar {
+    border-radius: var(--mr-radius-full) !important;
+}
+
+.TitleBarControls .AccountMenu img.avatar {
+    border-color: var(--mr-line-strong) !important;
+}
+
+/* Steam's one-pixel black window frame; a softer edge in light mode */
+.ForceOpaqueBackground {
+    border-color: var(--mr-frame) !important;
+}
+
+/* Steam's blue-to-teal glow behind the window buttons (top-right corner) */
+.title-area-highlight {
+    display: none !important;
+}
+
+/* Minimize, maximize, close */
+.windowControlButton {
+    border-radius: var(--mr-radius-md);
+    color: var(--mr-muted);
+    transition: background-color var(--mr-ease);
+}
+
+.windowControlButton:hover {
+    background: var(--mr-active) !important;
+    color: var(--mr-text);
+}
+
+.windowControlButton.closeButton:hover {
+    background: var(--mr-danger) !important;
+    color: #FFFFFF;
+}

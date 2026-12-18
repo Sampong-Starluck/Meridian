@@ -1,0 +1,57 @@
+/* Meridian · the note editor window (a game's Notes > New Note / edit)
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* The writing area: Steam paints it #111 with pale grey text whatever the theme.
+   Here it is a field like the text fields. (Not named by .Container, one of the
+   classes Millennium's map misses.) */
+.NoteEditorArea .EditorInput {
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-input) !important;
+    color: var(--mr-text) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line-strong) !important;
+    transition: box-shadow var(--mr-ease);
+}
+
+.NoteEditorArea .EditorInput:focus-within {
+    box-shadow: inset 0 0 0 1px var(--mr-a), 0 0 0 3px var(--mr-a-ring) !important;
+}
+
+.NoteEditorArea .ProseMirror {
+    color: var(--mr-text) !important;
+    caret-color: var(--mr-a);
+    outline: none !important;
+}
+
+/* Toolbar icons: most of Steam's text icons are filled white, which vanishes on the
+   theme's light buttons. Every filled shape takes the button's text color instead. */
+.NoteEditorArea .CommandButton svg *:not([fill="none"]) {
+    fill: currentColor !important;
+}
+
+.NoteEditorArea .CommandButton {
+    color: var(--mr-muted) !important;
+}
+
+.NoteEditorArea .CommandButton:not(.Disabled):hover {
+    color: var(--mr-text) !important;
+}
+
+/* Undo/redo and indent while unavailable: Steam fades the icon to 10% inside a button
+   already at 50%, which leaves an empty square */
+.NoteEditorArea .CommandButton.Disabled svg {
+    opacity: 0.6 !important;
+}
+
+/* A format that is on (the paragraph style in use, bold at the caret, spell check):
+   the accent tint, instead of Steam's blue */
+.NoteEditorArea .CommandButton.Toggled {
+    background: var(--mr-a-soft) !important;
+    color: var(--mr-a) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-a) !important;
+}
+
+/* Delete and Close sit in the editor's corner at 50% opacity, which read as greyed out */
+.NoteEditorArea .NoteActions .DialogButton {
+    opacity: 1 !important;
+}

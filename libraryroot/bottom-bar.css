@@ -1,0 +1,76 @@
+/* Meridian · bottom bar and alerts
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 4. Bottom bar and alerts ========== */
+
+.BottomBar {
+    background: var(--mr-rail) !important;
+    border-top: 1px solid var(--mr-line);
+    /* Steam's slate bevel: hidden on dark, a hard grey frame on light */
+    box-shadow: none !important;
+}
+
+.BottomBar .Text,
+.DownloadStatus .Queue {
+    color: var(--mr-muted) !important;
+}
+
+.AddGameButton:hover .Text,
+.FriendsButton:hover .Text,
+.DownloadStatus:hover .Queue {
+    color: var(--mr-text) !important;
+}
+
+/* The strip behind each alert is Steam blue; it shows around the rounded card's corners */
+.Alert {
+    background: var(--mr-bg) !important;
+}
+
+/* "Your Steam Client has been updated" */
+.ActionAlert {
+    margin: 8px;
+    border: 1px solid var(--mr-line-strong) !important;
+    border-radius: var(--mr-radius-xl) !important;
+    background: var(--mr-surface) !important;
+}
+
+.ActionAlert .PrimaryMessage {
+    color: var(--mr-text) !important;
+    font-weight: 600;
+}
+
+.ActionAlert .SecondaryMessage {
+    color: var(--mr-muted) !important;
+}
+
+.ActionAlert .PatchNotesLink {
+    color: var(--mr-a) !important;
+}
+
+.ActionAlert .AlertButton {
+    border-radius: var(--mr-radius-lg) !important;
+    background: var(--mr-raised) !important;
+    color: var(--mr-text) !important;
+    font-weight: 500;
+    box-shadow: var(--mr-highlight), var(--mr-shadow-xs);
+    transition: background-color var(--mr-ease), filter var(--mr-ease);
+}
+
+.ActionAlert .AlertButton:hover {
+    background: var(--mr-raised-hover) !important;
+}
+
+/* With two or more buttons, the first is the main action ("Restart Steam").
+   A lone "Close" stays neutral. */
+.ActionAlert .AlertButton:first-child:not(:last-child) {
+    background: var(--mr-a) !important;
+    color: var(--mr-on-a) !important;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.25), var(--mr-shadow-xs);
+}
+
+.ActionAlert .AlertButton:first-child:not(:last-child):hover {
+    background: var(--mr-a) !important;
+    filter: brightness(1.1);
+}

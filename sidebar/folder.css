@@ -1,0 +1,382 @@
+/* Meridian · Library sidebar: Folder (main Steam window, Left rail only)
+   Library and Millennium are folders in the rail, like folders in a file tree:
+   - On a Library page, the game list unfolds under the Library item, and the items
+     after it (Store, Community, Downloads...) move to the foot of the rail.
+   - On Millennium's settings, its pages (General, Themes...) unfold under the
+     Millennium item, in place of the page's own list.
+   Pressing the item opens its page unfolded; pressing it again on that page folds it,
+   and the page takes the full width. libraryroot.custom.js keeps the choice in
+   data-mr-fold-library / data-mr-fold-millennium ("open" or "closed") and adds the
+   chevrons; it also reads --mr-sidebar to know this option is on.
+
+   How: the navigation becomes a grid with an empty row after Library and one after
+   Millennium. While a folder is open its row has height (the rest of the rail for
+   the game list, the measured page list for Millennium), the content frame also
+   covers the rail's column, and the list is padded down to that row. The navigation
+   lets clicks through its empty rows to the list underneath. The open folder is a
+   rounded card drawn behind the item and its contents (the list's ::before), so the
+   item reads as the card's title.
+   The style query keeps this file out of the Top tabs layout, which has no rail
+   (layouts/rail.css sets --mr-layout). */
+
+@import url("../tokens.css");
+
+/* Doubled selector: layouts/rail.css sets the rail width on :root */
+:root:root {
+    --mr-sidebar: folder;
+    --mr-rail-w: 264px;
+}
+
+@container style(--mr-layout: rail) {
+    /* ========== 1. Measures ========== */
+
+    .OuterFrame {
+        --mr-nav-row: calc(var(--mr-nav-h) + 2px);
+        --mr-nav-dl: 0;
+        --mr-nav-ms: 0;
+        --mr-nav-dev: 0;
+        /* Top of the Library row: the navigation's padding (4), the profile row (44 + 2)
+           and the rule under it (8 + 1 + 10) */
+        --mr-fold-top: 69px;
+        /* Where a folder's contents start: under its own row */
+        --mr-fold-lib-y: calc(var(--mr-fold-top) + var(--mr-nav-row));
+        --mr-fold-ms-y: calc(var(--mr-fold-top) + var(--mr-nav-row) * (3 + var(--mr-nav-dl) + var(--mr-nav-ms)));
+        /* An open folder is a card around its item and its contents: 4px outside the
+           items on each side (the rail's items run from 12px to 252px), so the card's
+           12px corner and the item's 8px corner are concentric. Millennium's pages are
+           indented so their icons line up with the label above them. */
+        --mr-fold-card-x: 8px;
+        --mr-fold-card-pad: 4px;
+        --mr-fold-ms-indent: 38px;
+        /* Space under the game list for the items moved to the foot of the rail: those
+           rows, the navigation's 12px padding, a 12px gap, and the docked bottom bar
+           (which ends at the window's foot, the frame a gutter above it) */
+        --mr-fold-lib-foot: calc(var(--mr-dock-h) - var(--mr-gutter) + 12px + 12px + var(--mr-nav-row) * (2 + var(--mr-nav-dl) + var(--mr-nav-ms) + var(--mr-nav-dev)));
+    }
+
+    .OuterFrame:has(.SuperNav > .mr-downloads) {
+        --mr-nav-dl: 1;
+    }
+
+    .OuterFrame:has(.SuperNav > .mr-millennium) {
+        --mr-nav-ms: 1;
+    }
+
+    .OuterFrame:has(.SuperNav > .SuperNavMenu:nth-child(5 of .SuperNavMenu)) {
+        --mr-nav-dev: 1;
+    }
+
+    /* Which folder is open on screen. The Library one needs a Library page (Steam
+       puts `Library` on the content container on those routes only), Millennium's
+       needs its settings page in the content frame. */
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) {
+        --mr-fold-lib-slot: 1fr;
+    }
+
+    /* The page list, the card's padding under it, and a gap before Console */
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) {
+        --mr-fold-ms-slot: calc(var(--mr-ms-list-h, 0px) + 8px);
+    }
+
+    /* ========== 2. The navigation as a grid ==========
+       Rows: profile and arrows, the rule, Library, [game list], Store, Community,
+       Downloads, Millennium, [Millennium's pages], Console. Steam's order in the page
+       is Store, Library, Community, profile, Console. */
+
+    .OuterFrame .SuperNavBar .SuperNav {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-rows:
+            auto auto auto var(--mr-fold-lib-slot, 0px)
+            auto auto auto auto var(--mr-fold-ms-slot, 0px) auto;
+        align-content: start;
+        row-gap: 0 !important;
+        column-gap: 2px;
+        height: 100% !important;
+    }
+
+    .OuterFrame .SuperNav > .SuperNavMenu,
+    .OuterFrame .SuperNav > .mr-rail-item {
+        grid-column: 1 / -1;
+        margin: 0 0 2px !important;
+    }
+
+    .OuterFrame .SuperNav > .SuperNavMenu:nth-child(4 of .SuperNavMenu) {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .OuterFrame .SuperNav > .Arrow {
+        grid-row: 1;
+        align-self: center;
+    }
+
+    .OuterFrame .SuperNav::after {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        margin: 8px 0 10px !important;
+    }
+
+    .OuterFrame .SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu) {
+        grid-row: 3;
+    }
+
+    .OuterFrame .SuperNav > .SuperNavMenu:nth-child(1 of .SuperNavMenu) {
+        grid-row: 5;
+    }
+
+    .OuterFrame .SuperNav > .SuperNavMenu:nth-child(3 of .SuperNavMenu) {
+        grid-row: 6;
+    }
+
+    .OuterFrame .SuperNav > .mr-downloads {
+        grid-row: 7;
+    }
+
+    .OuterFrame .SuperNav > .mr-millennium {
+        grid-row: 8;
+    }
+
+    .OuterFrame .SuperNav > .SuperNavMenu:nth-child(n+5 of .SuperNavMenu) {
+        grid-row: 10;
+    }
+
+    /* ---- Chevrons (added by libraryroot.custom.js) ---- */
+
+    .OuterFrame .SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu),
+    .OuterFrame .SuperNav > .mr-millennium {
+        position: relative;
+    }
+
+    .OuterFrame .SuperNav .mr-fold {
+        position: absolute;
+        top: 50%;
+        right: 6px;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        margin-top: -12px;
+        border-radius: var(--mr-radius-md);
+        color: var(--mr-subtle);
+        cursor: pointer;
+        transition: background-color var(--mr-ease), color var(--mr-ease);
+    }
+
+    .OuterFrame .SuperNav .mr-fold:hover {
+        background: var(--mr-hover);
+        color: var(--mr-text);
+    }
+
+    .OuterFrame .SuperNav .mr-fold::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: transform var(--mr-ease);
+    }
+
+    /* Open on screen: the chevron points down */
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) .SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu) .mr-fold::before,
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) .SuperNav > .mr-millennium .mr-fold::before {
+        transform: rotate(90deg);
+    }
+
+    /* Open on screen: the item is the card's title. The card already marks the
+       section, so the item drops its filled row and keeps the strong text and the
+       accent icon. */
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) .SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu) .MenuButton,
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) .SuperNav > .mr-millennium {
+        background: transparent !important;
+        color: var(--mr-text) !important;
+        font-weight: 600 !important;
+    }
+
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) .SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu) .MenuButton::before,
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) .SuperNav > .mr-millennium::before {
+        background: var(--mr-a) !important;
+    }
+
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) .SuperNav > .SuperNavMenu:nth-child(2 of .SuperNavMenu) .MenuButton:hover,
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) .SuperNav > .mr-millennium:hover {
+        background: var(--mr-hover) !important;
+    }
+
+    /* ========== 3. An open folder: the frame spans the rail, the list sits in it ========== */
+
+    /* The navigation stays above the frame but lets clicks through its empty rows */
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) > .TopBar > .SuperNavBar,
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) > .TopBar > .SuperNavBar {
+        position: relative;
+        z-index: 1;
+        background: transparent !important;
+        pointer-events: none;
+        /* Steam makes the whole bar a window-drag area. Over the list, Windows took
+           every press as the start of a window drag, so nothing in the list could be
+           clicked (pointer-events does not change the drag area). */
+        -webkit-app-region: no-drag !important;
+    }
+
+    :root[data-mr-fold-library="open"] .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) .SuperNav > *,
+    :root[data-mr-fold-millennium="open"] .OuterFrame:has(> .ContentFrame > .MillenniumSettings) .SuperNav > * {
+        pointer-events: auto;
+    }
+
+    /* The content frame: across the rail and page columns (not the gutter), on the rail's ground */
+    :root[data-mr-fold-library="open"] .OuterFrame > .ContentFrame:has(> .LocalContentContainer.Library .LeftListSizableContainer),
+    :root[data-mr-fold-millennium="open"] .OuterFrame > .ContentFrame:has(> .MillenniumSettings) {
+        grid-column: 1 / 3;
+        border-color: transparent;
+        border-left-width: 0;
+        border-radius: 0;
+        background: var(--mr-rail) !important;
+    }
+
+    /* ---- Library: the game list ---- */
+
+    :root[data-mr-fold-library="open"] .OuterFrame > .ContentFrame > .LocalContentContainer.Library:has(.LeftListSizableContainer) {
+        background: var(--mr-rail) !important;
+    }
+
+    /* As wide as the rail, from under the Library row down to the items moved to the
+       foot of the rail, its contents lined up with the rail's items. isolation keeps
+       the card (::before, z-index -1) above the list's ground and under its rows. */
+    :root[data-mr-fold-library="open"] .OuterFrame .LocalContentContainer.Library .LeftListSizableContainer {
+        position: relative;
+        isolation: isolate;
+        flex: 0 0 var(--mr-rail-w) !important;
+        width: var(--mr-rail-w) !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: calc(var(--mr-fold-lib-y) + 2px) 12px var(--mr-fold-lib-foot) 12px;
+        box-sizing: border-box;
+        border-right: 0;
+        background: var(--mr-rail) !important;
+    }
+
+    /* The card: from just above the Library row to just under the list */
+    :root[data-mr-fold-library="open"] .OuterFrame .LocalContentContainer.Library .LeftListSizableContainer::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: calc(var(--mr-fold-top) - var(--mr-fold-card-pad));
+        bottom: calc(var(--mr-fold-lib-foot) - var(--mr-fold-card-pad));
+        left: var(--mr-fold-card-x);
+        right: var(--mr-fold-card-x);
+        border: 1px solid var(--mr-line);
+        border-radius: var(--mr-radius-xl);
+        background: var(--mr-surface);
+        box-shadow: var(--mr-shadow-xs);
+        pointer-events: none;
+    }
+
+    /* The list's own layers would cover the card */
+    :root[data-mr-fold-library="open"] .OuterFrame .LocalContentContainer.Library .LeftListSizableContainer > * {
+        background: transparent !important;
+    }
+
+    /* The list is as wide as the rail, so there is nothing to drag */
+    :root[data-mr-fold-library="open"] .OuterFrame .LocalContentContainer.Library .LibraryWindowDivider {
+        width: 0 !important;
+        min-width: 0 !important;
+        background: transparent !important;
+        pointer-events: none;
+    }
+
+    :root[data-mr-fold-library="open"] .OuterFrame .LocalContentContainer.Library .LibraryWindowDivider + .MainPanel {
+        box-sizing: border-box;
+        min-width: 0;
+        border: var(--mr-edge-w) solid var(--mr-edge);
+        border-radius: var(--mr-radius-xl);
+        background: var(--mr-bg);
+        overflow: hidden;
+    }
+
+    /* ---- Millennium: its pages ---- */
+
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings {
+        background: transparent !important;
+    }
+
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PageListColumn {
+        position: relative;
+        flex: 0 0 var(--mr-rail-w) !important;
+        width: var(--mr-rail-w) !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: var(--mr-fold-ms-y) 0 0 !important;
+        box-sizing: border-box;
+        border-right: 0 !important;
+        background: transparent !important;
+    }
+
+    /* The card: from just above the Millennium row to just under the last page */
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PageListColumn::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--mr-fold-ms-y) - var(--mr-nav-row) - var(--mr-fold-card-pad));
+        height: calc(var(--mr-ms-list-h, 0px) + var(--mr-nav-row) + var(--mr-fold-card-pad));
+        left: var(--mr-fold-card-x);
+        right: var(--mr-fold-card-x);
+        box-sizing: border-box;
+        border: 1px solid var(--mr-line);
+        border-radius: var(--mr-radius-xl);
+        background: var(--mr-surface);
+        box-shadow: var(--mr-shadow-xs);
+        pointer-events: none;
+    }
+
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PagedSettingsDialog_PageList {
+        position: relative;
+    }
+
+    /* The Millennium row above is the title */
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PagedSettingsDialog_Title {
+        display: none !important;
+    }
+
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PagedSettingsDialog_PageList {
+        padding: 0 12px 0 var(--mr-fold-ms-indent) !important;
+    }
+
+    /* Group lines stop short of the card's edges */
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PageListSeparator {
+        margin: 6px 10px !important;
+        background: var(--mr-line) !important;
+    }
+
+    /* The page beside the rail is the panel */
+    :root[data-mr-fold-millennium="open"] .OuterFrame .MillenniumSettings .PagedSettingDialog_ContentColumn {
+        box-sizing: border-box;
+        min-width: 0;
+        border: var(--mr-edge-w) solid var(--mr-edge);
+        border-radius: var(--mr-radius-xl);
+        background: var(--mr-bg) !important;
+        overflow: hidden;
+    }
+
+    /* ========== 4. A folded folder on its own page: the page takes the full width ========== */
+
+    :root[data-mr-fold-library="closed"] .OuterFrame .LocalContentContainer.Library .LeftListSizableContainer {
+        flex: 0 0 0 !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        overflow: hidden;
+        visibility: hidden;
+    }
+
+    :root[data-mr-fold-library="closed"] .OuterFrame .LocalContentContainer.Library .LibraryWindowDivider {
+        display: none !important;
+    }
+
+    :root[data-mr-fold-millennium="closed"] .OuterFrame .MillenniumSettings .PageListColumn {
+        display: none !important;
+    }
+}

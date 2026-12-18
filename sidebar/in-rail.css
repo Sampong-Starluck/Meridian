@@ -16,15 +16,20 @@
 }
 
 @container style(--mr-layout: rail) {
-    /* Rows under the profile row: Library, Store, Community, plus Downloads
+    /* Rows under the profile row: Library, Store, Community, plus Downloads and Millennium
        (added by libraryroot.custom.js) and Console (Steam's dev mode) */
     .OuterFrame {
         --mr-nav-dl: 0;
+        --mr-nav-ms: 0;
         --mr-nav-dev: 0;
     }
 
-    .OuterFrame:has(.SuperNav > .mr-rail-item) {
+    .OuterFrame:has(.SuperNav > .mr-downloads) {
         --mr-nav-dl: 1;
+    }
+
+    .OuterFrame:has(.SuperNav > .mr-millennium) {
+        --mr-nav-ms: 1;
     }
 
     .OuterFrame:has(.SuperNav > .SuperNavMenu:nth-child(5 of .SuperNavMenu)) {
@@ -70,7 +75,7 @@
        it and the space around this list's own rule, which sits just under the
        navigation; each item row is its height plus a 2px gap. */
     .OuterFrame .LocalContentContainer.Library .LeftListSizableContainer {
-        --mr-sub-top: calc(87px + (var(--mr-nav-h) + 2px) * (3 + var(--mr-nav-dl) + var(--mr-nav-dev)));
+        --mr-sub-top: calc(87px + (var(--mr-nav-h) + 2px) * (3 + var(--mr-nav-dl) + var(--mr-nav-ms) + var(--mr-nav-dev)));
         flex: 0 0 var(--mr-rail-w) !important;
         width: var(--mr-rail-w) !important;
         min-width: 0 !important;

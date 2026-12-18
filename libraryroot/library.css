@@ -1,0 +1,382 @@
+/* Meridian · Library: game list, search, collections
+   Part of libraryroot.custom.css, which imports the parts in order (later parts win
+   ties). Colors, radii and fonts are the variables from tokens.css. */
+
+/* ========== 8. Library ========== */
+
+/* Left game list: a second sidebar inside the page panel, set apart by a hairline only */
+.LeftListSizableContainer {
+    background: var(--mr-bg) !important;
+    border-right: 1px solid var(--mr-line);
+}
+
+/* Steam lays a grey gradient panel, inset edges and a drop shadow over the list */
+.LeftListSizableContainer > div,
+.LeftListSizableContainer .GameListHomeAndSearch {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Search box: Steam wraps the input in a translucent grey block */
+.LeftListSizableContainer div:has(> .SearchInput),
+.LeftListSizableContainer .SearchInput {
+    background: transparent !important;
+}
+
+.LeftListSizableContainer .SearchInput input {
+    height: 32px;
+    border-radius: var(--mr-radius-lg) !important;
+    /* Room for the magnifier on the left and the Ctrl K hint on the right */
+    padding-left: 32px !important;
+    padding-right: 56px !important;
+    background: var(--mr-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 10px center / 15px no-repeat !important;
+    border: 1px solid var(--mr-line-strong) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    font-size: 13px !important;
+}
+
+/* "Ctrl K" hint, added by libraryroot.custom.js; gone while typing */
+.LeftListSizableContainer .SearchInput {
+    position: relative;
+}
+
+.LeftListSizableContainer .SearchInput .mr-kbd {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    /* Steam's input wrapper is absolutely positioned at z-index 2 */
+    z-index: 3;
+    padding: 0 5px;
+    border: 1px solid var(--mr-line-strong);
+    border-radius: var(--mr-radius-sm);
+    background: var(--mr-hover);
+    color: var(--mr-muted);
+    font: 500 10px/18px var(--mr-mono);
+    pointer-events: none;
+}
+
+.LeftListSizableContainer .SearchInput:focus-within .mr-kbd,
+.LeftListSizableContainer .SearchInput:has(input:not(:placeholder-shown)) .mr-kbd {
+    display: none;
+}
+
+.LibraryWindowDivider {
+    background: var(--mr-line) !important;
+}
+
+/* "Home" and the collections button: the same rows as the navigation items */
+.GameListHomeAndSearch .Bar {
+    border-radius: var(--mr-radius-lg) !important;
+    background: transparent !important;
+    color: var(--mr-muted) !important;
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.GameListHomeAndSearch .Bar:hover {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text) !important;
+}
+
+.GameListHomeAndSearch .Bar.Selected {
+    background: var(--mr-active) !important;
+    color: var(--mr-text) !important;
+    font-weight: 500;
+}
+
+.GameListHomeAndSearch .Bar .Icon {
+    background: transparent !important;
+}
+
+/* "Home" draws a large faded Steam logo behind its label; a small house icon replaces it */
+.GameListHomeAndSearch .HomeBox .Bar .Icon {
+    display: none !important;
+}
+
+.GameListHomeAndSearch .HomeBox .Bar {
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px !important;
+    box-sizing: border-box;
+}
+
+.GameListHomeAndSearch .HomeBox .Bar::before {
+    content: "";
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.5 12 4l8 7.5'/%3E%3Cpath d='M6 10v10h12V10'/%3E%3Cpath d='M10 20v-5h4v5'/%3E%3C/svg%3E") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.5 12 4l8 7.5'/%3E%3Cpath d='M6 10v10h12V10'/%3E%3Cpath d='M10 20v-5h4v5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background-color var(--mr-ease);
+}
+
+.GameListHomeAndSearch .HomeBox .Bar.Selected::before {
+    background: var(--mr-a);
+}
+
+.GameListHomeAndSearch .HomeBox .Bar .Label {
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+/* Collections: Steam's four heavy squares become a small 2x2 grid icon in a square button */
+.GameListHomeAndSearch .CollectionButton {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 32px !important;
+}
+
+.GameListHomeAndSearch .CollectionIcon {
+    display: grid !important;
+    grid-template-columns: repeat(2, 6px);
+    gap: 3px;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.GameListHomeAndSearch .CollectionIconBox {
+    width: 6px !important;
+    height: 6px !important;
+    margin: 0 !important;
+    border-radius: 1.5px !important;
+    background: currentColor !important;
+    opacity: 1 !important;
+}
+
+.GameListHomeAndSearch .CollectionButton.Selected .CollectionIconBox {
+    background: var(--mr-a) !important;
+}
+
+/* "Games and Software" view picker */
+.LeftListSizableContainer .SearchBar .MenuHeader {
+    border-radius: var(--mr-radius-md);
+    background: var(--mr-input) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line-strong);
+    color: var(--mr-text) !important;
+}
+
+.LeftListSizableContainer .CollapseIconParent svg {
+    stroke: var(--mr-subtle) !important;
+}
+
+/* "(7)" beside a shelf's name */
+.CountDisplay {
+    color: var(--mr-subtle) !important;
+}
+
+.LeftListSizableContainer .SearchBar .MenuHeader:hover {
+    background: var(--mr-hover) !important;
+}
+
+/* "Back to top" beside the view picker, shown once the list is scrolled. Steam draws a
+   pale grey arrow on a grey tile, which read as a blank grey square. Here it matches
+   the picker next to it: same ground and edge, the arrow in the muted text color. */
+.LeftListSizableContainer .SearchBar .ScrollToTop svg {
+    box-sizing: border-box;
+    border: 0 !important;
+    border-radius: var(--mr-radius-md) !important;
+    background: var(--mr-input) !important;
+    box-shadow: inset 0 0 0 1px var(--mr-line-strong);
+    color: var(--mr-muted);
+    transition: background-color var(--mr-ease), color var(--mr-ease);
+}
+
+.LeftListSizableContainer .SearchBar .ScrollToTop:hover svg {
+    background: var(--mr-hover) !important;
+    color: var(--mr-text);
+}
+
+.LeftListSizableContainer .SearchBar .ScrollToTop svg polyline {
+    stroke: currentColor !important;
+    stroke-width: 18px;
+}
+
+.LeftListSizableContainer .AdvancedSearchButton {
+    border-radius: var(--mr-radius-md);
+}
+
+.LeftListSizableContainer .AdvancedSearchButton:hover {
+    background: var(--mr-hover) !important;
+}
+
+/* Group headers ("Favorites", "Uncategorized"): small muted labels */
+.LeftListSizableContainer .SectionHeaderContent,
+.LeftListSizableContainer .SectionName {
+    color: var(--mr-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* Group header rows: Steam fades a slate band behind them */
+.LeftListSizableContainer .CollapseIconParent {
+    background: transparent !important;
+    border-radius: var(--mr-radius-md);
+}
+
+.LeftListSizableContainer .CollapseIconParent:hover {
+    background: var(--mr-hover) !important;
+}
+
+/* How many games are in the group: quieter than the group's name */
+.LeftListSizableContainer .SectionCount {
+    color: var(--mr-subtle) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The scrolling list and its two wrappers take focus (a click on the scrollbar is
+   enough), which drew the focus ring around the whole column. The focused row inside
+   still shows its own highlight. ReactVirtualized__Grid is the list library's own
+   class; Steam's wrappers are named by what they hold, as .Container is hashed and
+   no longer matches them. */
+.LeftListSizableContainer .ReactVirtualized__Grid:focus-visible,
+.LeftListSizableContainer [tabindex]:has(.ReactVirtualized__Grid):focus-visible {
+    outline: none !important;
+}
+
+.LeftListSizableContainer .SectionRule {
+    opacity: 0.25;
+}
+
+/* Game rows. Heights stay Steam's: the list is virtualized and positions rows by height. */
+.LeftListSizableContainer .GameListEntryContainer {
+    border-radius: var(--mr-radius-md);
+    transition: background-color 80ms linear;
+}
+
+.LeftListSizableContainer .GameListEntryContainer:hover {
+    background: var(--mr-hover) !important;
+}
+
+/* The row's wrapper gets Steam's slate on hover; the row above carries the hover instead */
+.LeftListSizableContainer .Container:has(> .GameListEntryContainer):hover {
+    background: transparent !important;
+}
+
+/* Game names by state. Steam writes near-white and pale blues meant for a dark ground,
+   which vanish in light mode, so each state takes a theme color instead. */
+.LeftListSizableContainer .GameListEntryContainer,
+.LeftListSizableContainer .GameListEntryContainer span {
+    color: var(--mr-muted) !important;
+}
+
+.LeftListSizableContainer :is(.Installed, .InstalledRemotely) > .GameListEntryContainer,
+.LeftListSizableContainer :is(.Installed, .InstalledRemotely) > .GameListEntryContainer span,
+.LeftListSizableContainer .Container:hover > .GameListEntryContainer,
+.LeftListSizableContainer .Container:hover > .GameListEntryContainer span {
+    color: var(--mr-text) !important;
+}
+
+/* Updating, syncing or a cloud problem: Steam's blue, in the accent */
+.LeftListSizableContainer :is(.Updating, .Synchronizing, .CloudError, .CloudOutOfDate) > .GameListEntryContainer,
+.LeftListSizableContainer :is(.Updating, .Synchronizing, .CloudError, .CloudOutOfDate) > .GameListEntryContainer span,
+.LeftListSizableContainer .GameListEntryContainer .DownloadProgress {
+    color: var(--mr-a) !important;
+}
+
+.LeftListSizableContainer .Running > .GameListEntryContainer,
+.LeftListSizableContainer .Running > .GameListEntryContainer span,
+.LeftListSizableContainer .Running .DownloadProgress {
+    color: var(--mr-ok) !important;
+}
+
+.LeftListSizableContainer .GameListEntryContainer svg:not(.SVGIcon_FriendIcon) {
+    color: var(--mr-muted) !important;
+}
+
+/* Steam paints the selected row's wrapper blue; the row itself carries the highlight */
+.LeftListSizableContainer .Selected:has(> .GameListEntryContainer) {
+    background: transparent !important;
+}
+
+.LeftListSizableContainer .Selected > .GameListEntryContainer,
+.LeftListSizableContainer .GameListEntryContainer.Selected {
+    position: relative;
+    background: var(--mr-active) !important;
+    color: var(--mr-text) !important;
+}
+
+/* Accent marker as a short straight bar; an inset shadow would bend round the rounded corners */
+.LeftListSizableContainer .Selected > .GameListEntryContainer::before,
+.LeftListSizableContainer .GameListEntryContainer.Selected::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--mr-a);
+}
+
+.LeftListSizableContainer .GameIcon,
+.LeftListSizableContainer .GameIcon img {
+    border-radius: 4px;
+}
+
+/* One game cover in the library grid */
+.LibraryItemBox,
+.LibraryItemBox .Capsule {
+    border-radius: var(--mr-radius-lg) !important;
+    overflow: hidden;
+}
+
+/* Play / Install button */
+.PlayButtonContainer,
+.PlayButtonContainer .PlayButton {
+    border-radius: var(--mr-radius-lg) !important;
+}
+
+.PlayButtonContainer.Green .PlayButton {
+    background: var(--mr-a) !important;
+    color: var(--mr-on-a) !important;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.25) !important;
+    transition: filter var(--mr-ease);
+}
+
+.PlayButtonContainer.Green .PlayButton:hover {
+    filter: brightness(1.1);
+}
+
+.PlayButtonContainer.Green .PlayButton svg {
+    fill: currentColor;
+}
+
+/* "Play", not "PLAY" */
+.PlayButtonContainer .PlayButton .ButtonText {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* Small headings: "Recent Games", "Sort by", "Time played", game page sections */
+.ShowcaseHeader .DialogDropDown_CurrentDisplay,
+.SortingDropDownLabel,
+.PlaytimeDetails.Header,
+.AppDetailsSection .SectionHeader {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--mr-muted) !important;
+}
+
+/* Download bar in the bottom bar. Steam colors it with a variable, so set that. */
+.DownloadStatus .ProgressBar {
+    --color-progress-bar-foreground: var(--mr-a) !important;
+    --color-progress-bar-background: var(--mr-line) !important;
+}
+
+/* Wallet balance next to the account name */
+.WalletBalance {
+    color: var(--mr-ok) !important;
+    font-weight: 600;
+}

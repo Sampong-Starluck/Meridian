@@ -2,6 +2,34 @@
 
 What changed in each version of Meridian, newest first. The version number is the one in `skin.json`.
 
+## 1.5.0 - 2026-12-18
+
+### Added
+
+- **Folder** value for the **Library sidebar** option (Left rail only). Library becomes a folder in the left sidebar: pressing it opens the Library with the game list unfolded right under it, and the items after it move to the foot of the sidebar. Pressing Library again on Library home folds the list away and the page takes the full width. Millennium's settings pages (General, Themes, Quick CSS, Plugins, Updates, Logs) unfold the same way under the Millennium item, in place of the page's own list. An open folder is a rounded card around the item and its contents. A chevron on each item also folds and unfolds it, and the choice is remembered.
+- **Millennium** item in the navigation, under Downloads, in both layouts. It opens Millennium's settings and is the highlighted item while they are open.
+- **Millennium settings** page restyled: its page list is a section menu on the page color instead of a second dark sidebar, the page is a readable column, each section's rows form one card with thin lines between them, and dropdowns, fields and buttons share one height.
+- A theme's **options sheet** (Millennium > Themes > a theme's menu > Configure) follows the theme in light and dark mode instead of Steam's dark slate, as a floating panel with rounded corners, level with the top of the page and a gutter off the window's edges. Each option's name and dropdown share a line, with the description across the row under them.
+
+### Changed
+
+- `libraryroot.custom.css` (over 2,700 lines) is split into one file per area in `libraryroot/` (`global`, `chrome`, `content`, `bottom-bar`, `menus`, `dialogs`, `millennium`, `toasts`, `library`, `game-page`, `library-home`, `downloads`). `libraryroot.custom.css` now only imports them, in the old order, so every rule and the cascade are unchanged: the 410 rules Steam receives after Millennium's name mapping are identical before and after the split.
+
+### Fixed
+
+- **Settings > Storage** in light mode: the drive bar's legend, the game names and sizes, the list header and sort button, and the drive picker's rows were white on white; the free-space stripes, the drive settings button and the checkboxes were dark slate. All follow the theme now.
+- **Settings > Game Recording**: the three mode cards were dark slate panels, the chosen one a grey with pale text. They are cards like the other settings rows, the chosen one tinted with the accent and ringed, with radio dots in the accent.
+- **Settings pages clipped rings on the left**: the page's scroll boxes cut off anything drawn past the content's left edge, so the chosen recording card's ring (and focus outlines on left-edge fields, here and in Millennium's settings) showed on the right but not the left. They now have 4px of room on the left; the content doesn't move.
+- **Note editor** (a game's Notes): the writing area was a black #111 box with pale text whatever the theme, most toolbar icons were drawn white (invisible on the light buttons), and Delete and Close sat at half opacity. The writing area is a field like the text fields, with an accent ring while typing; the icons use the button's text color, a format that is on is tinted with the accent, and the two buttons are solid.
+- Checkboxes everywhere are a field like the text fields, filled with the accent when ticked, instead of a black square with a pale tick.
+- The game's icon and name under each **What's New** card were near-white on a pale chip in light mode. They now use the theme's muted text on a raised chip.
+- Steam's classes now have scrambled names, which Millennium maps back for themes. Its map misses the Library's wrapper around the game list, so the Library sidebar options that named it stopped working: In the rail left an empty block above the list, and Blended, Top bar and Top tabs lost their frame colors. They no longer name that wrapper.
+- Buttons no longer show a dark square shadow behind their rounded corners. It came from a square layer Steam puts under every button.
+- Dropdown lists in light mode showed near-white text on the white list. The rule for their rows named a class Millennium no longer maps; it now picks the rows by position.
+- Clicking the game list's scrollbar no longer draws an accent ring around the whole list; that rule had stopped matching after Steam's class renames. An open dropdown list no longer has an accent ring around it either.
+- The game page's background is the theme's again instead of Steam's dark grey (its rule named a class Steam dropped), so light mode no longer shows a dark page behind the cards. Feature icons in the game info panel (Single-Player, Family Sharing...) no longer vanish on the light card, and the comment box buttons, big news card titles and end-of-feed rule in Activity follow the theme.
+- The game list's **back to top** button (beside the view picker, once the list is scrolled) is an arrow on a tile matching the picker, instead of a blank grey square.
+
 ## 1.4.0 - 2026-11-27
 
 ### Added
