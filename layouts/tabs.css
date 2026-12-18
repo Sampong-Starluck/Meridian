@@ -70,13 +70,13 @@
 
 /* Library and game pages: the game list is a sidebar on the dark ground, with no line
    between it and the navigation row above... */
-.OuterFrame > .ContentFrame:has(> .LocalContentContainer > .Container > .LeftListSizableContainer) {
+.OuterFrame > .ContentFrame:has(> .LocalContentContainer .LeftListSizableContainer) {
     border-color: transparent;
     border-radius: 0;
     background: var(--mr-rail) !important;
 }
 
-.OuterFrame > .ContentFrame > .LocalContentContainer:has(> .Container > .LeftListSizableContainer),
+.OuterFrame > .ContentFrame > .LocalContentContainer:has(.LeftListSizableContainer),
 .OuterFrame .LeftListSizableContainer {
     background: var(--mr-rail) !important;
 }

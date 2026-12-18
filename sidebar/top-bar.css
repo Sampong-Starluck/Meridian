@@ -15,18 +15,18 @@
 
 /* ========== 1. Frame: the row is chrome, the page under it is the panel ========== */
 
-.OuterFrame > .ContentFrame:has(> .LocalContentContainer > .Container > .LeftListSizableContainer) {
+.OuterFrame > .ContentFrame:has(> .LocalContentContainer .LeftListSizableContainer) {
     border-color: transparent;
     border-radius: 0;
     background: var(--mr-rail) !important;
 }
 
-.OuterFrame > .ContentFrame > .LocalContentContainer:has(> .Container > .LeftListSizableContainer) {
+.OuterFrame > .ContentFrame > .LocalContentContainer:has(.LeftListSizableContainer) {
     background: var(--mr-rail) !important;
 }
 
 /* List above page instead of beside it */
-.OuterFrame .LocalContentContainer > .Container:has(> .LeftListSizableContainer) {
+.OuterFrame .LocalContentContainer > :has(> .LeftListSizableContainer) {
     flex-direction: column !important;
 }
 

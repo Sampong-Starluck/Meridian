@@ -7,13 +7,13 @@
 @import url("../tokens.css");
 
 /* Library and game pages: the content frame gives up its own panel edge... */
-.OuterFrame > .ContentFrame:has(> .LocalContentContainer > .Container > .LeftListSizableContainer) {
+.OuterFrame > .ContentFrame:has(> .LocalContentContainer .LeftListSizableContainer) {
     border-color: transparent;
     border-radius: 0;
     background: var(--mr-rail) !important;
 }
 
-.OuterFrame > .ContentFrame > .LocalContentContainer:has(> .Container > .LeftListSizableContainer),
+.OuterFrame > .ContentFrame > .LocalContentContainer:has(.LeftListSizableContainer),
 .OuterFrame .LocalContentContainer .LeftListSizableContainer {
     background: var(--mr-rail) !important;
 }

@@ -37,10 +37,13 @@
        under the rail (a web view laid over it then covers the rail) and the raised
        navigation would sit on top of the settings page. Steam puts the `Library` class
        on the Library's content container on Library routes only, and the game pages
-       keep it, so it is the signal for "the Library is showing". */
+       keep it, so it is the signal for "the Library is showing".
+       Don't name the wrapper between that container and the list (".Container"):
+       Steam's classes are hashed now, Millennium maps readable names to them, and
+       its ".Container" list misses that wrapper, so the rule would match nothing. */
 
     /* The navigation: only as tall as its items, above the content frame */
-    .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library > .Container > .LeftListSizableContainer) > .TopBar > .SuperNavBar {
+    .OuterFrame:has(> .ContentFrame > .LocalContentContainer.Library .LeftListSizableContainer) > .TopBar > .SuperNavBar {
         grid-row: 2;
         align-self: start;
         position: relative;
@@ -50,7 +53,7 @@
     }
 
     /* The content frame: across the rail and page columns (not the gutter), on the rail's ground */
-    .OuterFrame > .ContentFrame:has(> .LocalContentContainer.Library > .Container > .LeftListSizableContainer) {
+    .OuterFrame > .ContentFrame:has(> .LocalContentContainer.Library .LeftListSizableContainer) {
         grid-column: 1 / 3;
         border-color: transparent;
         border-left-width: 0;
@@ -58,7 +61,7 @@
         background: var(--mr-rail) !important;
     }
 
-    .OuterFrame > .ContentFrame > .LocalContentContainer.Library:has(> .Container > .LeftListSizableContainer) {
+    .OuterFrame > .ContentFrame > .LocalContentContainer.Library:has(.LeftListSizableContainer) {
         background: var(--mr-rail) !important;
     }
 
